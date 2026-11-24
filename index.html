@@ -23,8 +23,8 @@ h1,h2,h3{font-family:var(--display);text-wrap:balance;margin:0;font-weight:700}
 h1{font-size:1.6rem;letter-spacing:.02em}
 h2{font-size:1.3rem}
 .date{color:var(--muted);font-size:.9rem}
-nav{display:flex;gap:2px;margin:14px 0 20px;border-bottom:1px solid var(--line)}
-nav button{flex:1;background:none;border:0;border-bottom:3px solid transparent;padding:10px 0;font:600 .95rem var(--body);color:var(--muted);cursor:pointer;white-space:nowrap}
+nav{display:flex;gap:4px;margin:14px 0 20px;border-bottom:1px solid var(--line)}
+nav button{flex:1;background:none;border:0;border-bottom:3px solid transparent;padding:10px 0;font:600 1rem var(--body);color:var(--muted);cursor:pointer;white-space:nowrap}
 nav button[aria-selected="true"]{color:var(--ink);border-color:var(--accent)}
 button:focus-visible,input:focus-visible{outline:2px solid var(--brass);outline-offset:2px}
 .label{font:600 .72rem var(--body);letter-spacing:.12em;text-transform:uppercase;color:var(--brass)}
@@ -104,42 +104,35 @@ hr{border:0;border-top:1px solid var(--line);margin:4px 0}
 .heroes input{font:500 1rem var(--body);padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink)}
 .log{font-size:.92rem;color:var(--muted);display:flex;flex-direction:column;gap:6px;padding-left:18px;margin:0}
 details summary{cursor:pointer;color:var(--muted);font-size:.95rem}
+.classes{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+.cls{display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 2px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);font:600 .82rem var(--body);cursor:pointer}
+.cls .ic{font-size:1.4rem;line-height:1}
+.cls[aria-pressed="true"]{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent) inset;background:var(--surface)}
+.perk{border-left:3px solid var(--good);padding-left:12px;font-size:.95rem}
+.perk p{margin:4px 0 0}
+.nm-in{display:flex;flex-direction:column;gap:4px;font-size:.85rem;color:var(--muted)}
+.nm-in input{font:500 1.05rem var(--body);padding:9px 10px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink)}
+.bn{display:block;color:var(--good)}
+.why{color:var(--good);font-weight:600}
+.slot{flex:none;width:30px;height:30px;border-radius:8px;display:grid;place-items:center;font:600 .78rem var(--mono);background:var(--bg);border:1px solid var(--line);color:var(--accent)}
+.slot.sup{color:var(--brass)}
+.ex{align-items:flex-start}
+.ex .sets{flex-wrap:wrap;justify-content:flex-end;max-width:120px}
+.ex .nm .cue{display:block;font-size:.85rem;color:var(--muted);font-style:italic}
+details.form{margin-top:4px}
+details.form summary{font:600 .82rem var(--body);color:var(--accent)}
+details.form ol{margin:6px 0;padding-left:18px;font-size:.9rem;display:flex;flex-direction:column;gap:3px}
+details.form .mist{font-size:.85rem;color:var(--muted);display:flex;flex-direction:column;gap:3px}
+.step{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 14px;display:flex;flex-direction:column;gap:6px}
+.step p{margin:0}
+.warm{display:flex;flex-direction:column;gap:2px}
+.wu{display:flex;gap:10px;align-items:center;text-align:left;background:none;border:0;padding:7px 0;font:500 1rem var(--body);color:var(--ink);cursor:pointer}
+.wu .box{width:20px;height:20px;flex:none;border:2px solid var(--line);border-radius:6px}
+.wu.on{color:var(--muted);text-decoration:line-through}
+.wu.on .box{background:var(--good);border-color:var(--good)}
+.phase{background:var(--surface);border:1px solid var(--brass);border-radius:12px;padding:12px 14px}
 @media (prefers-reduced-motion:reduce){.die svg{transition:none}}
 
-/* Fuel */
-.mono{font:600 .78rem var(--mono);color:var(--muted)}
-.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
-.stat{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:10px 6px;text-align:center}
-.stat b{display:block;font:700 1.15rem var(--mono);color:var(--accent);font-variant-numeric:tabular-nums}
-.stat span{font-size:.8rem;color:var(--muted)}
-.meal{display:flex;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
-.meal .when{width:76px;flex:none;font:600 .72rem var(--body);letter-spacing:.1em;text-transform:uppercase;color:var(--brass);padding-top:3px}
-.meal .nm{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}
-.meal .nm>span{color:var(--muted);font-size:.9rem}
-.meal.dinner b{color:var(--accent)}
-.tag{display:inline-block;font:600 .7rem var(--mono);text-transform:uppercase;letter-spacing:.05em;padding:1px 6px;border-radius:4px;border:1px solid var(--line);color:var(--muted)}
-.bars{display:flex;flex-direction:column;gap:8px}
-.bar-top{display:flex;justify-content:space-between;font-size:.88rem}
-.track{height:8px;background:var(--line);border-radius:4px;overflow:hidden}
-.fill{height:100%;background:var(--accent);border-radius:4px}
-.warn{margin:0;padding:10px 12px;border-left:3px solid var(--brass);background:var(--surface);font-size:.95rem}
-.wkl{display:flex;flex-direction:column}
-.wk{display:flex;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line);font-size:.95rem}
-.wk .dw{width:36px;flex:none;font:600 .8rem var(--mono);color:var(--muted)}
-.wk .dn{flex:1;min-width:0}
-.wk.now .dw,.wk.now .dn{color:var(--accent);font-weight:700}
-.card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px;display:flex;flex-direction:column;gap:10px}
-.card h3{font-size:1.2rem}
-.card .per{color:var(--ink)}
-.ing,.steps{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:4px}
-.steps{gap:8px}
-.rec{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
-.rec summary{display:flex;flex-direction:column;gap:2px;color:var(--ink);list-style:none}
-.rec summary::-webkit-details-marker{display:none}
-.rec[open] summary{margin-bottom:10px}
-.rec .steps{margin-top:10px}
-.fold summary{font:600 1rem var(--body);color:var(--accent)}
-.fold>div{margin-top:10px;display:flex;flex-direction:column;gap:6px}
 </style>
 </head>
 <body>
@@ -152,7 +145,6 @@ details summary{cursor:pointer;color:var(--muted);font-size:.95rem}
     <button role="tab" aria-selected="true" data-tab="today">Today</button>
     <button role="tab" aria-selected="false" data-tab="body">Body</button>
     <button role="tab" aria-selected="false" data-tab="lift">Workout</button>
-    <button role="tab" aria-selected="false" data-tab="fuel">Fuel</button>
     <button role="tab" aria-selected="false" data-tab="dnd">Adventure</button>
   </nav>
 
@@ -161,9 +153,8 @@ details summary{cursor:pointer;color:var(--muted);font-size:.95rem}
     <div class="quote genji"><div class="label">Overwatch</div><p id="q2"></p><cite id="q2a"></cite></div>
     <div class="fact"><div class="label">Fun fact for the boys</div><p id="fact"></p></div>
     <div class="fact teaser"><div><div class="label">Body read</div><p id="bTeaser"></p></div><button class="btn ghost" id="goBody">Read</button></div>
-    <div class="fact teaser"><div><div class="label">Tonight's dinner</div><p id="fTeaser"></p></div><button class="btn ghost" id="goFuel">Plan</button></div>
     <hr>
-    <div><div class="label">Up next</div><h2 id="nextDay"></h2><div class="cardio">15 min uphill treadmill walk, then 3 sets each</div></div>
+    <div><div class="label">Up next</div><h2 id="nextDay"></h2><div class="cardio" id="nextNote"></div></div>
     <div class="row"><button class="btn" id="goLift">Open workout</button><button class="btn ghost" id="goDnd">Today's adventure</button></div>
   </section>
 
@@ -183,29 +174,26 @@ details summary{cursor:pointer;color:var(--muted);font-size:.95rem}
 
   <section id="lift-p" hidden>
     <div class="days" id="days"></div>
+    <div><div class="label">Block 1 week</div><div class="days" id="weeks" style="margin-top:6px"></div></div>
     <div><h2 id="dayTitle"></h2><div class="cardio" id="dayNote"></div></div>
-    <div id="exList"></div>
+    <div class="phase" id="phaseBox" hidden></div>
+    <div class="step"><div class="label">1 · Walk</div><p id="walkTxt"></p></div>
+    <div class="step"><div class="label">2 · Warm-up (~5 min)</div><div id="warmList" class="warm"></div><p class="note">Moving warm-ups only; save long stretches for after. Optional 2-min foam roll first: calves, quads, glutes, upper back.</p></div>
+    <div><div class="label">3 · Lift</div><p class="note" style="margin-top:4px">Same number (D1, D2) = superset: do them back to back, then rest once. Double progression: when every set hits the top of the range, add the smallest jump next time.</p><div id="exList"></div></div>
     <div class="row"><button class="btn" id="finish">Mark day complete</button><button class="btn ghost" id="resetDay">Clear sets</button></div>
   </section>
 
-  <section id="fuel-p" hidden>
-    <div><div class="label">Mediterranean plan</div><h2>Daily targets</h2></div>
-    <div class="stats" id="fTargets"></div>
-    <p class="note">Fish and turkey most nights, red meat once a week, lentils and beans where they fit, and olive oil as the main fat. About 30 g of fiber or more a day.</p>
-    <div><div class="label">Today</div><div id="fToday"></div></div>
-    <div class="bars" id="fTotals"></div>
-    <p class="warn" id="fGap" hidden></p>
-    <hr>
-    <div><div class="label">This week's dinners</div><div class="wkl" id="fWeek"></div></div>
-    <div><div class="label">Sunday meal prep</div><p class="note" style="margin-top:4px">It rotates weekly. Tap another one to swap it in for this week.</p></div>
-    <div class="days" id="fPick"></div>
-    <article class="card" id="fPrep"></article>
-    <div><div class="label">Cook-fresh nights</div></div>
-    <div id="fFresh" style="display:flex;flex-direction:column;gap:10px"></div>
-    <details class="fold"><summary>This week's grocery list</summary><div id="fGrocery"></div></details>
-  </section>
-
   <section id="dnd-p" hidden>
+   <div id="setup" hidden style="display:flex;flex-direction:column;gap:18px">
+    <div>
+      <div class="label">The Ember Lantern</div>
+      <h2>Choose your heroes</h2>
+      <p class="note" style="margin-top:4px">Each hero picks a class, then a name. A class gets +3 on the checks that fit it, plus one special power.</p>
+    </div>
+    <div class="turns" id="setupHeroes"></div>
+    <div class="row"><button class="btn" id="startAdv" disabled>Begin the adventure</button><button class="btn ghost" id="cancelSetup" hidden>Cancel</button><span class="chap" id="setupMsg"></span></div>
+   </div>
+   <div id="play" style="display:flex;flex-direction:column;gap:18px">
     <div>
       <div class="label">The Ember Lantern</div>
       <h2 id="chTitle"></h2>
@@ -218,13 +206,12 @@ details summary{cursor:pointer;color:var(--muted);font-size:.95rem}
     <hr>
     <details id="heroBox">
       <summary>Heroes and story so far</summary>
-      <div class="heroes" style="margin-top:12px">
-        <label for="h1">Hero one<input id="h1" maxlength="20"></label>
-        <label for="h2">Hero two<input id="h2" maxlength="20"></label>
-      </div>
+      <ul class="log" id="partyList" style="margin-top:12px;list-style:none;padding-left:0"></ul>
+      <div class="row" style="margin-top:10px"><button class="btn ghost" id="editHeroes">Change classes or names</button></div>
       <ol class="log" id="log" style="margin-top:14px"></ol>
       <div class="row" style="margin-top:12px"><button class="btn ghost" id="restart">Restart campaign</button><span class="chap" id="restartMsg"></span></div>
     </details>
+   </div>
   </section>
 </div>
 
@@ -294,34 +281,162 @@ $("q1").textContent="“"+eq[0]+"”";$("q1a").textContent=eq[1];
 $("q2").textContent="“"+oq[0]+"”";$("q2a").textContent=oq[1]+", Overwatch";
 $("fact").textContent=FACTS[dayNum%FACTS.length];
 
-/* ---------- Workout ---------- */
+/* ---------- Workout (BERSERKR Block 1) ---------- */
+/* Exercise: [slot, name, sets, reps, rest, cue, formKey] */
+const FORM={
+ incline:{t:"Incline DB press",s:["Bench at 30°, feet flat, shoulder blades pinched back and down.","Elbows about 45° from your body, not flared to 90°.","Lower to the upper chest until you feel a stretch.","Press up and slightly in; stop just short of the dumbbells touching.","Wrists stacked over elbows the whole time."],m:[["Bench too steep (45°+)","Set it at 30° or one notch lower"],["Shoulders roll forward at the top","Keep the blades pinned; end the rep before the shoulders move"],["Half reps","Lighter weight, full stretch at the bottom"]]},
+ bench:{t:"Barbell bench press",s:["Eyes under the bar, feet planted, glutes on the bench.","Squeeze shoulder blades back and down; grip just outside shoulder width.","Lower to the lower chest with elbows ~45° from your body.","Light touch, then press up and slightly back over the shoulders.","Wrists straight over elbows; always set the safety pins."],m:[["Elbows flared to 90°","Tuck to ~45°, easier on the shoulders"],["Bouncing off the chest","1-second controlled touch"],["Butt lifting off the bench","Drive through the feet, glutes stay down"]]},
+ pulldown:{t:"Lat pulldown",s:["Thighs locked under the pad, chest up, slight lean back (~15°).","Start by pulling the shoulders down, away from the ears.","Drive the elbows down to your back pockets.","Bar to upper chest.","Arms fully straight at the top for the lat stretch."],m:[["Swinging the torso","Drop the weight 10–20%, same lean every rep"],["Pulling with biceps","Think “elbows down,” hands are hooks"],["Never straightening the arms","Pause 1 second at the top every rep"]]},
+ csrow:{t:"Chest-supported row",s:["Chest glued to the pad the whole set.","Neck neutral, eyes down.","Pull elbows back toward your hips.","Squeeze shoulder blades together for 1 second.","Let the shoulders reach forward at the bottom."],m:[["Chest lifting off the pad","Lighter weight; the pad does the stabilizing"],["Shrugging the weight up","Shoulders down first, then row"],["Short range","Full reach forward, full squeeze back"]]},
+ lateral:{t:"Cable lateral raise",s:["Cable at hand height or lowest setting, stand side-on, slight forward lean.","Small bend in the elbow, locked.","Lead with the elbow, raise out to the side.","Stop at shoulder height.","Lower slowly over 3 seconds."],m:[["Too heavy, traps take over","Use a weight you can hold for 15 slow reps"],["Swinging the body","Hold the machine with your free hand, stay still"],["Raising in front","Arm slightly forward of your torso, not in front of your face"]]},
+ rdl:{t:"Romanian deadlift",s:["Feet hip-width, soft knees that stay at the same bend.","Push your hips straight back, like closing a car door with your butt.","Bar or dumbbells slide down the thighs, close to the legs.","Stop when the hamstrings are tight (usually mid-shin), back flat.","Drive the hips forward and squeeze the glutes to stand."],m:[["Rounding the lower back to reach lower","Stop at the hamstring stretch, not the floor"],["Bending the knees into a squat","Knees stay soft and fixed; hips do the work"],["Weight drifting forward","Lats tight, keep it close to your legs"]]},
+ legpress:{t:"Leg press (knee-friendly)",s:["Feet high and shoulder-width or wider on the platform.","Lower back pressed into the pad the whole set.","Lower only as far as is pain-free and your hips don't curl up.","Knees track over the toes, never caving in.","Press through the heels; stop just short of locking the knees."],m:[["Going too deep, lower back rounds","Shorter range; mark where to stop"],["Locking out the knees","Leave a slight bend at the top"],["Feet low on the platform","Move them up to take load off the knees"]]},
+ crunch:{t:"Standing cable crunch",s:["Rope on a high pulley, face away, hands by your forehead.","Hips stay still, slight knee bend only.","Curl the ribs down toward the pelvis.","Exhale hard at the bottom and squeeze 1 second.","Uncurl slowly, stop before the stack rests."],m:[["Hinging at the hips","Imagine rolling up a poster with your spine"],["Pulling with the arms","Hands stay glued to your head"],["Going heavy and fast","Moderate weight, 2-second lowering"]]},
+ walk:{t:"Incline treadmill walk",s:["Hands off the rails.","Tall posture, slight forward lean from the ankles.","Short, quick steps.","Land mid-foot, under your hips.","Breathe through the nose to set a sustainable pace."],m:[["Holding the rails","Lower the incline or speed until you can let go"],["Incline too steep for your knees","Cap at 10–12%; add time before incline"],["Leaning back or over-striding","Shorter steps, eyes forward"]]}
+};
+const LEG_PHASES=[
+ {name:"Calm",walk:"flat, 0–2% incline",ex:[
+  ["A","Heel-press holds",5,"10 sec","0:45","Build from 30% up to 70% effort"],
+  ["B","Glute bridges",2,"10","1:00","Squeeze 1 sec at the top"],
+  ["C","Standing calf raises",3,"15","1:00","Full stretch at the bottom"],
+  ["D1","Side-lying hip abduction",2,"15–20 / side","none","Toes forward, slow"],
+  ["D2","Dead bug",3,"10 / side","1:00 after pair","Low back flat on the floor"]]},
+ {name:"Rebuild",walk:"max 5% incline",ex:[
+  ["A","Leg press",3,"10–12","2:00","Feet high, pain-free range","legpress"],
+  ["B1","Slow eccentric leg curl",3,"8 / side","none","Up with both legs, 3–4 sec down with one"],
+  ["B2","Single-leg bridge",3,"8 / side","1:00 after pair","Hips level"],
+  ["C1","Partial DB RDL, light",3,"12","none","Stop well before the stretch gets strong","rdl"],
+  ["C2","Calf raise",3,"12–15","1:00 after pair","Pause at the top"],
+  ["D1","Side-lying hip abduction",2,"15–20 / side","none","Toes forward, slow"],
+  ["D2","Dead bug",3,"10 / side","1:00 after pair","Low back flat on the floor"]]},
+ {name:"Load",walk:"max 8% incline",ex:[
+  ["A","DB RDL",3,"10","2:00","3-sec lower","rdl"],
+  ["B1","Leg press",3,"10–12","none","Feet high, pain-free range","legpress"],
+  ["B2","Calf raise",3,"12–15","1:30 after pair","Pause at the top"],
+  ["C1","Hip thrust",3,"10","none","Chin tucked, ribs down"],
+  ["C2","Slow eccentric leg curl",3,"8–10","1:30 after pair","3–4 sec on the way down"],
+  ["D1","Single-leg RDL, light",2,"8 / side","none","Hold something for balance if needed"],
+  ["D2","Dead bug",3,"10 / side","1:00 after pair","Low back flat on the floor"]]},
+ {name:"Strong",walk:null,ex:[
+  ["A","Romanian deadlift",3,"8–10","2:00","3-sec lower","rdl"],
+  ["B1","Leg press",3,"10–12","none","Feet high, pain-free range","legpress"],
+  ["B2","Calf raise",3,"12–15","1:30 after pair","Pause at the top"],
+  ["C1","Hip thrust",3,"10","none","Chin tucked, ribs down"],
+  ["C2","Slow eccentric leg curl",3,"6–8","1:30 after pair","3–4 sec on the way down"],
+  ["D1","Single-leg RDL",2,"8 / side","none","Hips square"],
+  ["D2","Dead bug",3,"10 / side","1:00 after pair","Low back flat on the floor"]]}
+];
+const PHASE_UP=[
+ "Sitting and bending forward feel normal · no pain walking or on stairs · heel-press holds at ~70% feel easy",
+ "Everyday life pain-free for a week · single-leg bridges 3 × 8 pain-free · partial DB RDLs easy with a clean next morning",
+ "Full-range DB RDL 3 × 10 pain-free · single-leg RDL steady · two legs sessions in a row with a clean next morning",
+ null
+];
 const PLAN=[
- {name:"Push",ex:[["Machine chest press","Flat, controlled 2-sec lowering"],["Machine shoulder press","Stop just short of lockout"],["Cable lateral raise","Single arm, light and strict"],["Cable rope pushdown","Spread the rope at the bottom"]]},
- {name:"Pull",ex:[["Lat pulldown","Wide grip, chest up"],["Seated cable row","Squeeze shoulder blades 1 sec"],["Cable face pull","Rope to forehead, elbows high"],["Cable bicep curl","Straight bar, no swinging"]]},
- {name:"Legs",ex:[["Leg press","Feet mid-platform, full depth"],["Barbell RDL","Hips back, soft knees"],["Seated leg curl","Pause at the squeeze"],["Walking lunges","Dumbbells or bodyweight"]]},
- {name:"Chest + Back",ex:[["Incline machine press","Upper chest, the width that pops in a shirt"],["Cable fly (high to low)","Big stretch, hug at the bottom"],["Chest-supported machine row","Takes lower back out of it"],["Close-grip lat pulldown","Builds the V-taper"]]}
+ {name:"Push",dow:"Mon",focus:"Chest, shoulders, triceps",
+  warm:["Arm circles, 10 each way","Incline push-ups on a bench, 10","Light cable face pulls, 15","Light DB lateral raises, 12","Incline press ramp-up: 8 @ ~50%, 5 @ ~75%"],
+  ex:[["A","Incline DB press (30°)",3,"8–10","2:00","Upper chest","incline"],
+      ["B","Barbell bench press (safety pins set)",3,"8–10","2:00","Elbows ~45°","bench"],
+      ["C","Cable lateral raise, one arm then the other",4,"12–15 / side","0:45 after both arms","The V-taper lift","lateral"],
+      ["D1","Low-to-high cable fly",3,"12–15","none","Scoop up to chin height"],
+      ["D2","DB lateral raise",3,"15–20","1:00 after pair","Light and strict"],
+      ["E1","Overhead rope triceps extension",3,"10–12","none","Big stretch behind the head"],
+      ["E2","Rope pushdown (same rope, same cable)",2,"12–15","none","Spread the rope at the bottom"],
+      ["E3","Standing cable crunch (same rope)",3,"12–15","1:00 after round","Ribs to pelvis","crunch"]]},
+ {name:"Pull",dow:"Tue",focus:"Lats, upper back, rear delts, biceps",
+  warm:["Arm circles, 10 each way","Scap pull-downs on the lat pulldown, 10","Light straight-arm pulldown, 15","Light cable face pulls, 15","Pulldown ramp-up: 8 @ ~50%, 5 @ ~75%"],
+  ex:[["A","Lat pulldown (wide or medium grip)",4,"8–10","2:00","Elbows to back pockets","pulldown"],
+      ["B","Chest-supported row (machine or incline-bench DB)",3,"8–10","2:00","Chest glued to the pad","csrow"],
+      ["C","Single-arm cable row, one side then the other",3,"10–12 / side","1:00 after both sides","Reach long, pull to the hip"],
+      ["D1","Straight-arm cable pulldown",3,"12–15","none","Arms long, sweep to the thighs"],
+      ["D2","Cable face pull (or reverse pec deck)",3,"15","1:00 after pair","Rope to forehead, elbows high"],
+      ["E1","EZ-bar or DB curl",3,"10–12","none","No swinging"],
+      ["E2","Hammer curl",2,"12","none","Thumbs up"],
+      ["E3","Hanging knee raise (or captain's chair)",3,"10–15","1:00 after round","Curl the hips up, no swinging"]]},
+ {name:"Legs",dow:"Thu",focus:"Knee-friendly, hip-dominant · hamstring rebuild",legs:true,
+  warm:["Leg swings front-to-back, 10/leg","Leg swings side-to-side, 10/leg","Glute bridges, 2 × 10","Bodyweight good mornings, 10 slow","Light leg curls, 2 × 15","RDL ramp-up: 8 @ ~50%, 5 @ ~75% (Phase 3 and up)"]},
+ {name:"Full Body V-taper",dow:"Sat",focus:"Back, shoulders, upper chest, arms",
+  warm:["Arm circles + leg swings, 10 each","Glute bridges, 10","Light cable face pulls, 15","Pulldown ramp-up: 8 @ ~50%, 5 @ ~75%"],
+  ex:[["A","Neutral-grip pulldown (or assisted pull-up)",3,"8–10","2:00","Elbows to back pockets","pulldown"],
+      ["B","Seated DB shoulder press",3,"8–10","2:00","Stop just short of lockout"],
+      ["C1","Seated cable row",3,"10–12","none","Squeeze shoulder blades 1 sec"],
+      ["C2","Incline machine press (or incline DB)",3,"10–12","1:30 after pair","Upper chest","incline"],
+      ["D1","Cable lateral raise, one arm then the other",3,"15 / side","none","The V-taper lift","lateral"],
+      ["D2","Back extension (hips on pad, no knee load)",2,"12","1:00 after pair","Hinge at the hips, squeeze glutes"],
+      ["E1","Cable curl",2,"12","none","No swinging"],
+      ["E2","Rope pushdown",2,"12","none","Spread the rope at the bottom"],
+      ["E3","Standing cable crunch",3,"12–15","1:00 after round","Ribs to pelvis","crunch"]]}
+];
+const WEEKS=[
+ {n:1,focus:"Learn the weights, own the form",effort:"Leave 3 reps in the tank",walk:[3.0,"8%"]},
+ {n:2,focus:"Add volume: +1 set on A and B",effort:"Leave 2 reps in the tank",walk:[3.0,"10%"]},
+ {n:3,focus:"Push intensity: +1 set on A and B",effort:"Leave 1 rep; last set of isolation moves to failure",walk:[3.2,"10–12%"]},
+ {n:4,focus:"Deload: every exercise 2 sets, same weight",effort:"Leave 3 reps in the tank",walk:[3.0,"8%"]}
 ];
 let sel=store.get("dq_next",0);
-let doneSets=store.get("dq_sets",{});
+let doneSets=store.get("dq_sets2",{});
+let warmDone=store.get("dq_warm",{});
+let week=store.get("dq_week",1);
+let phase=store.get("dq_phase",1);
+function exFor(i){
+  const d=PLAN[i];
+  let ex=d.legs?LEG_PHASES[phase-1].ex:d.ex;
+  if(!d.legs&&phase<3)ex=ex.map(e=>e[1].startsWith("Back extension")?["D2","Glute bridges (in place of back extension until Phase 3)",2,"12","1:00 after pair","Squeeze 1 sec at the top"]:e);
+  const prog=!d.legs||phase>=3;
+  return ex.map(e=>{
+    let s=e[2];
+    if(week===4)s=2;
+    else if(week>=2&&prog&&(e[0]==="A"||e[0]==="B"))s=s+1;
+    return {slot:e[0],name:e[1],sets:s,reps:e[3],rest:e[4],cue:e[5],form:e[6]};
+  });
+}
+function walkFor(i){
+  const w=WEEKS[week-1],lp=PLAN[i].legs?LEG_PHASES[phase-1].walk:null;
+  const mph=w.walk[0].toFixed(1);
+  return lp?`15 min uphill walk, ${mph} mph, ${lp}`:`15 min uphill walk, ${mph} mph, ${w.walk[1]} incline`;
+}
+function formHTML(k){
+  const f=FORM[k];if(!f)return "";
+  return `<details class="form"><summary>Form</summary><ol>${f.s.map(x=>`<li>${esc(x)}</li>`).join("")}</ol><div class="mist">${f.m.map(m=>`<div><b>${esc(m[0])}</b> → ${esc(m[1])}</div>`).join("")}</div></details>`;
+}
 function renderDays(){
-  $("days").innerHTML=PLAN.map((d,i)=>`<button aria-pressed="${i===sel}" data-i="${i}">Day ${i+1}<small>${d.name}</small></button>`).join("");
+  $("days").innerHTML=PLAN.map((d,i)=>`<button aria-pressed="${i===sel}" data-i="${i}">${d.dow}<small>${d.name.replace(" V-taper","")}</small></button>`).join("");
   $("days").querySelectorAll("button").forEach(b=>b.onclick=()=>{sel=+b.dataset.i;renderLift()});
+  $("weeks").innerHTML=WEEKS.map(w=>`<button aria-pressed="${w.n===week}" data-w="${w.n}">Wk ${w.n}${w.n===4?"<small>Deload</small>":""}</button>`).join("");
+  $("weeks").querySelectorAll("button").forEach(b=>b.onclick=()=>{week=+b.dataset.w;store.set("dq_week",week);renderLift()});
 }
 function renderLift(){
   renderDays();
-  const d=PLAN[sel];
-  $("dayTitle").textContent=`Day ${sel+1}: ${d.name}`;
-  $("dayNote").textContent="15 min uphill treadmill walk first. 3 sets each, 8–12 reps, last set close to failure.";
-  const s=doneSets[sel]||{};
-  $("exList").innerHTML=d.ex.map((e,i)=>`<div class="ex"><div class="nm"><b>${e[0]}</b><span>${e[1]}</span></div><div class="sets">${[0,1,2].map(k=>`<button class="${s[i+"-"+k]?"on":""}" data-k="${i}-${k}" aria-label="${e[0]} set ${k+1}">${k+1}</button>`).join("")}</div></div>`).join("");
+  const d=PLAN[sel],w=WEEKS[week-1],ex=exFor(sel),s=doneSets[sel]||{},wd=warmDone[sel]||{};
+  $("dayTitle").textContent=`${d.dow} · ${d.name}`;
+  $("dayNote").textContent=`${d.focus}. Week ${w.n}: ${w.focus}. ${w.effort}.`;
+  /* legs phase */
+  if(d.legs){
+    const up=PHASE_UP[phase-1];
+    $("phaseBox").hidden=false;
+    $("phaseBox").innerHTML=`<div class="label">Hamstring rebuild</div><div class="days" style="margin-top:6px">${LEG_PHASES.map((p,i)=>`<button aria-pressed="${i+1===phase}" data-p="${i+1}">Phase ${i+1}<small>${p.name}</small></button>`).join("")}</div>
+      ${up?`<p class="note" style="margin-top:8px"><b>Move up when:</b> ${esc(up)}</p>`:""}
+      <p class="note" style="margin-top:6px">Discomfort ≤3/10 during, and no worse next morning. If it flares, drop back a phase for a week. No lunges, deep squats, leg extensions or kneeling work.${phase<3?" Weekly set increases start in Phase 3.":""}</p>`;
+    $("phaseBox").querySelectorAll("button").forEach(b=>b.onclick=()=>{phase=+b.dataset.p;store.set("dq_phase",phase);renderLift()});
+  }else $("phaseBox").hidden=true;
+  /* walk + warm-up */
+  $("walkTxt").innerHTML=`${esc(walkFor(sel))}. ${d.legs&&phase<3?"Build up to it over the first few minutes.":"Start at 3% and add 2% each minute until you reach it."}${d.legs&&phase>=3?" Drop 2% if knees or hamstrings feel it.":""}${formHTML("walk")}`;
+  $("warmList").innerHTML=d.warm.map((x,i)=>`<button class="wu${wd[i]?" on":""}" data-w="${i}"><span class="box"></span>${esc(x)}</button>`).join("");
+  $("warmList").querySelectorAll(".wu").forEach(b=>b.onclick=()=>{warmDone[sel]=warmDone[sel]||{};warmDone[sel][b.dataset.w]=!warmDone[sel][b.dataset.w];store.set("dq_warm",warmDone);b.classList.toggle("on")});
+  /* lifts */
+  $("exList").innerHTML=ex.map(e=>{
+    const sup=/\d/.test(e.slot);
+    return `<div class="ex"><span class="slot${sup?" sup":""}">${e.slot}</span><div class="nm"><b>${esc(e.name)}</b><span>${e.sets} × ${esc(e.reps)} · rest ${esc(e.rest)}</span><span class="cue">${esc(e.cue)}</span>${formHTML(e.form)}</div><div class="sets">${Array.from({length:e.sets},(_,k)=>`<button class="${s[e.slot+"-"+k]?"on":""}" data-k="${e.slot}-${k}" aria-label="${esc(e.name)} set ${k+1}">${k+1}</button>`).join("")}</div></div>`;
+  }).join("");
   $("exList").querySelectorAll(".sets button").forEach(b=>b.onclick=()=>{
-    doneSets[sel]=doneSets[sel]||{};doneSets[sel][b.dataset.k]=!doneSets[sel][b.dataset.k];store.set("dq_sets",doneSets);b.classList.toggle("on");
+    doneSets[sel]=doneSets[sel]||{};doneSets[sel][b.dataset.k]=!doneSets[sel][b.dataset.k];store.set("dq_sets2",doneSets);b.classList.toggle("on");
   });
   $("finish").textContent="Mark day complete";
 }
-$("finish").onclick=()=>{doneSets[sel]={};store.set("dq_sets",doneSets);sel=(sel+1)%PLAN.length;store.set("dq_next",sel);renderLift();renderNext();$("finish").textContent="Logged. Next up: "+PLAN[sel].name};
-$("resetDay").onclick=()=>{doneSets[sel]={};store.set("dq_sets",doneSets);renderLift()};
-function renderNext(){const n=store.get("dq_next",0);$("nextDay").textContent=`Day ${n+1}: ${PLAN[n].name}`}
+function clearDay(){doneSets[sel]={};warmDone[sel]={};store.set("dq_sets2",doneSets);store.set("dq_warm",warmDone)}
+$("finish").onclick=()=>{clearDay();sel=(sel+1)%PLAN.length;store.set("dq_next",sel);renderLift();renderNext();$("finish").textContent="Logged. Next up: "+PLAN[sel].name};
+$("resetDay").onclick=()=>{clearDay();renderLift()};
+function renderNext(){const n=store.get("dq_next",0);$("nextDay").textContent=`${PLAN[n].dow} · ${PLAN[n].name}`;$("nextNote").textContent=`${walkFor(n)}, warm-up, then ${exFor(n).length} lifts`}
 
 /* ---------- Adventure ---------- */
 const STORY=[
@@ -367,66 +482,150 @@ const STORY=[
      ["Look for signs of the next adventure","Insight",12,"Bolt the owl lands on your shoulder with a new map. A red X marks a sunken castle. Book Two awaits.","Nothing yet. But the frost dragon's roar echoes from the far mountains."]]}
 ];
 
+/* Classes: +3 on matching checks, plus one special power */
+const CLASSES={
+ warrior:{n:"Warrior",i:"⚔️",skills:["Strength","Athletics","Constitution"],perk:"Unbreakable",pd:"Never rolls lower than 5."},
+ rogue:{n:"Rogue",i:"🗡️",skills:["Stealth","Dexterity","Acrobatics","Deception"],perk:"Lucky Strike",pd:"A 19 or 20 is a critical success."},
+ wizard:{n:"Wizard",i:"🔮",skills:["Intelligence","Arcana","History","Investigation","Tinkering (Intelligence)"],perk:"Arcane Mind",pd:"+1 on every other check too."},
+ ranger:{n:"Ranger",i:"🏹",skills:["Survival","Perception","Animal Handling","Nature","Wisdom"],perk:"Close Call",pd:"Missing by 1 or 2 still counts as a success."},
+ bard:{n:"Bard",i:"🎵",skills:["Persuasion","Performance","Charisma","Insight"],perk:"Inspire",pd:"Your partner gets +2 on every roll."}
+};
+const skillWord=s=>s.replace(" (Intelligence)","");
+
 const fresh=()=>({ch:0,log:[],picks:[null,null],rolls:[null,null],day:null});
 let camp=store.get("dq_camp2",null)||fresh();
 if(!Array.isArray(camp.picks))camp=fresh();
-let heroes=store.get("dq_heroes",["Hero one","Hero two"]);
-$("h1").value=heroes[0];$("h2").value=heroes[1];
-if(heroes[0]==="Hero one"&&heroes[1]==="Hero two")$("heroBox").open=true;
-["h1","h2"].forEach((id,i)=>$(id).oninput=e=>{heroes[i]=e.target.value.trim()||("Hero "+(i?"two":"one"));store.set("dq_heroes",heroes);renderDnd()});
+const oldNames=store.get("dq_heroes",["Hero one","Hero two"]);
+let party=store.get("dq_party",null);
+let draft=null;
 const save=()=>store.set("dq_camp2",camp);
 const bothDone=()=>camp.rolls[0]!=null&&camp.rolls[1]!=null;
+const heroName=h=>party[h].name;
+const heroTitle=h=>`${party[h].name} the ${CLASSES[party[h].cls].n}`;
 
+function bonus(h,skill){
+  const me=party[h].cls,other=party[1-h].cls;
+  let b=CLASSES[me].skills.includes(skill)?3:(me==="wizard"?1:0);
+  if(other==="bard")b+=2;
+  return b;
+}
+function bonusWhy(h,skill){
+  const me=party[h].cls,other=party[1-h].cls,parts=[];
+  if(CLASSES[me].skills.includes(skill))parts.push(`+3 ${CLASSES[me].n}`);
+  else if(me==="wizard")parts.push("+1 Arcane Mind");
+  if(other==="bard")parts.push(`+2 ${heroName(1-h)}'s song`);
+  return parts.join(", ");
+}
+function outcome(h){
+  const o=STORY[camp.ch].c[camp.picks[h]],cls=party[h].cls,raw=camp.rolls[h];
+  const r=cls==="warrior"&&raw<5?5:raw;
+  const b=bonus(h,o[1]),tot=r+b,dc=o[2];
+  const crit=raw===20||(cls==="rogue"&&raw===19);
+  const fumble=r===1;
+  const close=!crit&&!fumble&&tot<dc&&cls==="ranger"&&dc-tot<=2;
+  const win=crit?true:fumble?false:(tot>=dc||close);
+  return {raw,r,b,tot,dc,crit,fumble,close,win,guarded:r!==raw};
+}
+
+/* ---------- Setup: pick class + name ---------- */
+function openSetup(){
+  draft=party?party.map(p=>({...p})):[0,1].map(i=>({name:oldNames[i]==="Hero one"||oldNames[i]==="Hero two"?"":oldNames[i],cls:null}));
+  renderSetup();
+}
+function renderSetup(){
+  $("setup").hidden=false;$("play").hidden=true;
+  $("setupHeroes").innerHTML=[0,1].map(h=>{
+    const d=draft[h],c=d.cls&&CLASSES[d.cls];
+    return `<div class="turn ${(!d.cls||!d.name.trim())?"active":""}">
+      <div class="turn-head"><h3>Hero ${h?"two":"one"}</h3><span class="status ${d.cls&&d.name.trim()?"done":""}">${d.cls&&d.name.trim()?"Ready":"Pick a class"}</span></div>
+      <div class="classes">${Object.entries(CLASSES).map(([k,v])=>`<button class="cls" data-h="${h}" data-k="${k}" aria-pressed="${d.cls===k}"><span class="ic">${v.i}</span>${v.n}</button>`).join("")}</div>
+      ${c?`<div class="perk"><b>${c.i} ${c.n}</b><p>+3 on ${c.skills.map(skillWord).join(", ")} checks.</p><p><b>${c.perk}:</b> ${c.pd}</p></div>
+      <label class="nm-in">Name your ${c.n.toLowerCase()}<input data-h="${h}" maxlength="20" value="${esc(d.name)}" placeholder="Hero name"></label>`:""}
+    </div>`}).join("");
+  $("setupHeroes").querySelectorAll(".cls").forEach(b=>b.onclick=()=>{draft[+b.dataset.h].cls=b.dataset.k;renderSetup();const i=$("setupHeroes").querySelector(`input[data-h="${b.dataset.h}"]`);if(i&&!i.value)i.focus()});
+  $("setupHeroes").querySelectorAll("input").forEach(i=>i.oninput=()=>{draft[+i.dataset.h].name=i.value;checkSetup()});
+  checkSetup();
+}
+function checkSetup(){
+  const ok=draft.every(d=>d.cls&&d.name.trim());
+  $("startAdv").disabled=!ok;
+  $("setupMsg").textContent=ok?"":"Both heroes need a class and a name.";
+  $("startAdv").textContent=party?"Save heroes":"Begin the adventure";
+  $("cancelSetup").hidden=!party;
+}
+$("startAdv").onclick=()=>{
+  party=draft.map(d=>({name:d.name.trim().slice(0,20),cls:d.cls}));
+  store.set("dq_party",party);draft=null;renderDnd();window.scrollTo({top:0});
+};
+$("cancelSetup").onclick=()=>{draft=null;renderDnd()};
+
+/* ---------- Play ---------- */
 function heroResult(h){
-  const o=STORY[camp.ch].c[camp.picks[h]],r=camp.rolls[h],win=r>=o[2];
-  const head=r===20?"Natural 20! Critical success!":r===1?"Natural 1! Oh no...":win?`Success (${r} vs DC ${o[2]})`:`Failed (${r} vs DC ${o[2]})`;
-  const body=(win?o[3]:o[4])+(r===20?" The gods smile on you!":r===1?" Somewhere, a goblin laughs.":"");
-  return `<div class="result ${win?"win":"lose"}"><h4>${head}</h4><p>${esc(body)}</p></div>`;
+  const x=outcome(h),o=STORY[camp.ch].c[camp.picks[h]];
+  const math=x.b?`${x.r} + ${x.b} = ${x.tot}`:`${x.tot}`;
+  let head;
+  if(x.crit)head=x.raw===20?"Natural 20! Critical success!":"19! Lucky Strike, critical success!";
+  else if(x.fumble)head="Natural 1! Oh no...";
+  else if(x.close)head=`Close Call! (${math} vs DC ${x.dc})`;
+  else head=x.win?`Success (${math} vs DC ${x.dc})`:`Failed (${math} vs DC ${x.dc})`;
+  let body=(x.win?o[3]:o[4]);
+  if(x.crit)body+=" The gods smile on you!";
+  if(x.fumble)body+=" Somewhere, a goblin laughs.";
+  if(x.guarded)body+=` (Unbreakable: the ${x.raw} counted as a 5.)`;
+  if(x.close)body+=" The ranger's instincts pull it off at the last second.";
+  return `<div class="result ${x.win?"win":"lose"}"><h4>${head}</h4><p>${esc(body)}</p></div>`;
 }
 
 function turnHTML(h){
-  const c=STORY[camp.ch],p=camp.picks[h],r=camp.rolls[h];
-  const name=esc(heroes[h]);
+  const c=STORY[camp.ch],p=camp.picks[h],r=camp.rolls[h],other=camp.picks[1-h];
+  const name=esc(heroName(h)),cl=CLASSES[party[h].cls];
   const active=r==null&&(h===0||camp.rolls[0]!=null||p!=null);
   const status=r!=null?"Done":p==null?"Choose":"Roll!";
-  let html=`<div class="turn ${r==null&&active?"active":""}" data-h="${h}">
-    <div class="turn-head"><h3>${name}'s turn</h3><span class="status ${r!=null?"done":""}">${status}</span></div>`;
-  html+=`<div class="choices">${c.c.map((o,i)=>`<button class="choice" data-h="${h}" data-i="${i}" aria-pressed="${p===i}" ${r!=null?"disabled":""}><span>${esc(o[0])}<span class="sk">${esc(o[1])} check</span></span><span class="dc">DC ${o[2]}</span></button>`).join("")}</div>`;
+  let html=`<div class="turn ${active?"active":""}" data-h="${h}">
+    <div class="turn-head"><h3>${cl.i} ${name}'s turn</h3><span class="status ${r!=null?"done":""}">${status}</span></div>`;
+  html+=`<div class="choices">${c.c.map((o,i)=>{
+    const taken=other===i,b=bonus(h,o[1]);
+    return `<button class="choice" data-h="${h}" data-i="${i}" aria-pressed="${p===i}" ${r!=null||taken?"disabled":""}><span>${esc(o[0])}<span class="sk">${taken?`Taken by ${esc(heroName(1-h))}`:esc(skillWord(o[1]))+" check"}</span></span><span class="dc">DC ${o[2]}${b&&!taken?`<span class="bn">+${b}</span>`:""}</span></button>`}).join("")}</div>`;
   if(p!=null){
+    const o=c.c[p],b=bonus(h,o[1]);
+    const need=Math.max(2,o[2]-b-(party[h].cls==="ranger"?2:0));
+    const why=bonusWhy(h,o[1]);
     html+=`<div class="tray"><button class="die" data-h="${h}" aria-label="${name}: roll the d20" ${r!=null?"disabled":""}><svg viewBox="0 0 100 100"><polygon points="50,4 93,28 93,72 50,96 7,72 7,28"/><text x="50" y="62" text-anchor="middle">${r??20}</text></svg></button>
-      <div class="need">${r==null?`${name}, tap the die.<br>Need ${c.c[p][2]} or higher.`:`${name} rolled ${r}`}</div></div>`;
+      <div class="need">${r==null?`${name}, tap the die.<br>Need ${need} or higher.${why?`<br><span class="why">${esc(why)}</span>`:""}`:`${name} rolled ${r}`}</div></div>`;
   }
   if(r!=null)html+=heroResult(h);
   return html+`</div>`;
 }
 
 function renderDnd(){
+  if(!party||draft){if(!draft)openSetup();else renderSetup();return}
+  $("setup").hidden=true;$("play").hidden=false;
   $("restartMsg").textContent="";
+  $("partyList").innerHTML=[0,1].map(h=>{const c=CLASSES[party[h].cls];return `<li><b>${c.i} ${esc(heroTitle(h))}</b> · ${c.perk}: ${c.pd}</li>`}).join("");
   if(camp.ch>=STORY.length){
     $("chTitle").textContent="Campaign complete";
     $("chNum").textContent=`${STORY.length} chapters finished`;
-    $("scene").textContent=`${heroes[0]} and ${heroes[1]} saved Hollowbrook. Restart below to play it again with new choices.`;
+    $("scene").textContent=`${heroTitle(0)} and ${heroTitle(1)} saved Hollowbrook. Restart below to play it again with new choices.`;
     $("turns").innerHTML="";$("party").hidden=true;$("nextRow").hidden=true;
     renderLog();return;
   }
   const c=STORY[camp.ch];
   $("chTitle").textContent=c.t;
-  $("chNum").textContent=`Chapter ${camp.ch+1} of ${STORY.length} · both heroes choose and roll`;
+  $("chNum").textContent=`Chapter ${camp.ch+1} of ${STORY.length} · each hero takes a different path`;
   $("scene").textContent=c.s;
   $("turns").innerHTML=turnHTML(0)+turnHTML(1);
-  $("turns").querySelectorAll(".choice").forEach(b=>b.onclick=()=>{const h=+b.dataset.h;if(camp.rolls[h]!=null)return;camp.picks[h]=+b.dataset.i;save();renderDnd()});
+  $("turns").querySelectorAll(".choice").forEach(b=>b.onclick=()=>{const h=+b.dataset.h,i=+b.dataset.i;if(camp.rolls[h]!=null||camp.picks[1-h]===i)return;camp.picks[h]=i;save();renderDnd()});
   $("turns").querySelectorAll(".die").forEach(b=>b.onclick=()=>roll(+b.dataset.h,b));
   renderParty();renderLog();
 }
 
 function renderParty(){
   if(!bothDone()){$("party").hidden=true;$("nextRow").hidden=true;return}
-  const c=STORY[camp.ch];
-  const wins=[0,1].filter(h=>camp.rolls[h]>=c.c[camp.picks[h]][2]).length;
-  const [a,b]=heroes;
+  const w=[0,1].map(h=>outcome(h).win),wins=w.filter(Boolean).length;
+  const a=heroName(0),b=heroName(1);
   let H,P;
   if(wins===2){H="Party victory!";P=`${a} and ${b} both pulled it off. The party moves on in style.`}
-  else if(wins===1){const w=camp.rolls[0]>=c.c[camp.picks[0]][2]?a:b,l=w===a?b:a;H="Teamwork saves the day";P=`${w} came through, so ${l} gets a hand up. The party presses on together.`}
+  else if(wins===1){const win=w[0]?a:b,lose=w[0]?b:a;H="Teamwork saves the day";P=`${win} came through, so ${lose} gets a hand up. The party presses on together.`}
   else{H="A rough day for the party";P=`${a} and ${b} both stumbled, but heroes don't quit. The story goes on, just a bit messier.`}
   if(camp.rolls[0]===20&&camp.rolls[1]===20)P+=" DOUBLE NATURAL 20! Legendary!";
   $("party").hidden=false;$("partyH").textContent=H;$("partyP").textContent=P;
@@ -442,7 +641,7 @@ function roll(h,btn){
     const a=new Uint32Array(1);crypto.getRandomValues(a);camp.rolls[h]=1+(a[0]%20);camp.day=dayKey;
     if(bothDone()){
       const c=STORY[camp.ch];
-      const part=k=>{const o=c.c[camp.picks[k]];return `${heroes[k]}: ${o[0]} (rolled ${camp.rolls[k]}, ${camp.rolls[k]>=o[2]?"success":"fail"})`};
+      const part=k=>{const o=c.c[camp.picks[k]],x=outcome(k);return `${heroTitle(k)}: ${o[0]} (${x.b?`${x.r}+${x.b}=${x.tot}`:x.tot}, ${x.win?"success":"fail"})`};
       camp.log.push(`${c.t} — ${part(0)}; ${part(1)}`);
     }
     save();renderDnd();
@@ -450,6 +649,7 @@ function roll(h,btn){
 }
 
 $("nextCh").onclick=()=>{camp.ch++;camp.picks=[null,null];camp.rolls=[null,null];save();renderDnd();window.scrollTo({top:0,behavior:"smooth"})};
+$("editHeroes").onclick=()=>{openSetup();window.scrollTo({top:0})};
 let armed=false;
 $("restart").onclick=()=>{
   if(!armed){armed=true;$("restartMsg").textContent="Tap again to wipe progress";setTimeout(()=>{armed=false;$("restartMsg").textContent=""},3000);return}
@@ -521,163 +721,15 @@ $("bBack").onclick=()=>{bView=bToday;renderBody()};
 $("bDone").onclick=()=>{if(!bDays.includes(dayKey)){bDays.push(dayKey);bDays=bDays.slice(-120);store.set("dq_body_days",bDays)}renderBody()};
 renderBody();
 
-/* ---------- Fuel (Mediterranean plan) ---------- */
-/* Nutrition per base amount: [per, kcal, protein, carbs, fat, fiber] */
-const FOOD={
- oats:[40,150,5,27,3,4], bsugar:[4,15,0,4,0,0], chia:[12,58,2,5,3.7,4], milk:[1,102,8,12,2.4,0],
- egg:[1,72,6.3,0.4,4.8,0], whites:[0.5,63,13,1,0,0], toast:[1,100,5,17,1.5,3],
- almonds:[1,164,6,6,14,3.5], whey:[1,120,25,3,1.5,0], apple:[1,95,0.5,25,0.3,4.4],
- yogurt:[1,130,23,9,0,0], berries:[0.5,42,0.5,11,0.2,1.8],
- turkey:[100,150,18.7,0,8.3,0],
- salmon:[100,208,20,0,13,0], shrimp:[100,85,20,0,0.5,0], cod:[100,82,18,0,0.7,0], trout:[100,141,20,0,6,0],
- csalmon:[100,136,23,0,4.9,0], tbreast:[100,114,23.7,0,1.5,0],
- sirloin:[100,155,22,0,7.5,0], beef93:[100,152,21,0,7,0], pork:[100,120,21,0,3.5,0], flank:[100,155,21,0,7.2,0],
- chickpeas:[1,334,16.8,54,6.2,15], lentils:[100,352,24.6,63,1.1,10.7], cannellini:[1,300,20,54,1,14],
- farro:[100,333,13.3,71,2.2,8.9], rice:[100,367,7.5,76,2.7,3.5], orzo:[100,350,14,72,2.5,9],
- couscous:[100,355,13,75,1,11], quinoa:[100,370,14,64,6,7], pita:[1,170,6,35,1.7,5],
- potato:[100,77,2,17,0.1,2.2], sweetpot:[100,86,1.6,20,0.1,3],
- veg:[100,30,1.2,6,0.3,2], spinach:[100,23,2.9,3.6,0.4,2.2], greenbean:[100,31,1.8,7,0.2,2.7],
- broccoli:[100,34,2.8,6.6,0.4,2.6], asparagus:[100,20,2.2,3.9,0.1,2.1],
- crushed:[1,260,12,52,1.5,13], broth:[1,40,4,4,0,0], oil:[1,119,0,0,13.5,0],
- feta:[1,75,4,1,6,0], parm:[10,39,3.5,0.3,2.6,0], hummus:[2,70,2,4,5,1], olives:[6,35,0.3,1.9,3.3,1]
-};
-function macros(items,serv=1){
-  const t=[0,0,0,0,0];
-  items.forEach(([k,a])=>{if(!k)return;const f=FOOD[k];const m=a/f[0];for(let i=0;i<5;i++)t[i]+=f[i+1]*m});
-  return t.map(v=>v/serv);
-}
-const TARGET={k:1900,p:155,c:180,f:60,fi:30};
-
-/* Daily fixed meals */
-const FIXED=[
- {when:"Breakfast",name:"Oats + eggs and toast",
-  detail:"½ cup oats cooked in 1 cup 1% milk (or water), 1 tsp brown sugar, 1 tbsp chia. Then 2 eggs + ½ cup egg whites and 1 slice whole-grain toast.",
-  items:[["oats",40],["bsugar",4],["chia",12],["milk",1],["egg",2],["whites",0.5],["toast",1]]},
- {when:"Lunch",name:"Lightly salted almonds",detail:"1 oz, about 23 almonds. That's lunch when you're not hungry.",items:[["almonds",1]]},
- {when:"Afternoon",name:"Protein shake + an apple",detail:"1 scoop whey in water. Swap the apple for an orange or pear anytime.",items:[["whey",1],["apple",1]]},
- {when:"Evening",name:"Greek yogurt + berries",detail:"1 cup plain nonfat Greek yogurt, ½ cup berries. After dinner or whenever you get hungry.",items:[["yogurt",1],["berries",0.5]]}
-];
-
-/* Sunday meal prep: 4 servings, eaten Sun, Mon, Tue, Thu */
-const PREP=[
- {id:"salmoncakes",name:"Greek Salmon Cakes with Farro & Tzatziki",tag:"Fish",time:"45 min",serv:4,
-  ing:[["2 cans (14.75 oz) wild salmon, drained, skin and big bones removed","csalmon",680],["2 eggs + ½ cup oats (binder)","egg",2],["","oats",45],["1 tbsp olive oil (for the pan)","oil",1],["1 cup dry farro","farro",200],["Roasted veg: 2 bell peppers, 1 red onion, 1 zucchini","veg",500],["1 tbsp olive oil (for the veg)","oil",1],["Tzatziki: 1 cup plain nonfat Greek yogurt, ½ grated cucumber, 1 garlic clove, lemon, dill","yogurt",1],["","veg",100],["2 lemons, dill, 2 green onions, 1 tsp Dijon, salt, pepper",null,0]],
-  steps:["Heat the oven to 425°F. Toss the chopped vegetables with 1 tbsp olive oil and salt and roast 25 minutes.","Mix the salmon, eggs, oats, chopped green onion, dill, Dijon, lemon zest and pepper. Shape 12 patties and chill 10 minutes so they hold together.","Brown the patties in 1 tbsp olive oil, 3–4 minutes per side. Meanwhile simmer the farro 25–30 minutes and drain.","Stir the tzatziki together. Pack 3 cakes, farro and vegetables per container, with the tzatziki in a small separate cup."],
-  store:"Microwave 90 seconds, or 10 minutes in a 375°F oven or air fryer to keep them crisp. Add the tzatziki cold. The cakes freeze well."},
- {id:"lentil",name:"Mediterranean Lentil & Spinach Stew",tag:"Plant",time:"50 min",serv:4,
-  ing:[["1½ cups dry green or brown lentils, rinsed","lentils",290],["1 can chickpeas, drained","chickpeas",1],["1 onion, 2 carrots, 2 celery stalks, diced","veg",350],["1 tbsp olive oil","oil",1],["1 can (28 oz) crushed tomatoes","crushed",1],["4 cups low-sodium vegetable broth","broth",1],["5 oz baby spinach","spinach",140],["4 oz feta (1 oz per bowl)","feta",4],["4 whole-wheat pitas","pita",4],["3 garlic cloves, 2 tsp cumin, 1 tsp smoked paprika, 1 lemon",null,0]],
-  steps:["Sauté the onion, carrot and celery in the olive oil over medium heat for 6–8 minutes. Add the garlic, cumin and paprika and cook 1 minute.","Add the lentils, tomatoes and broth. Cover and simmer 30–35 minutes, until the lentils are tender.","Stir in the chickpeas and spinach until the spinach wilts. Finish with lemon juice and salt.","Portion into 4 containers. Add the feta when you serve it and warm the pita on the side."],
-  store:"Microwave 2–3 minutes, stirring halfway. This one freezes well.",
-  note:"Plant week is about 25 g short on protein. Add a second scoop of whey or another cup of Greek yogurt."},
- {id:"turkey",name:"Turkey Meatballs in Tomato–White Bean Sauce",tag:"Turkey",time:"45 min",serv:4,
-  ing:[["1½ lb 93% lean ground turkey","turkey",680],["1 egg + ¼ cup oats (binder)","egg",1],["","oats",25],["1 can (28 oz) crushed tomatoes","crushed",1],["1 can cannellini beans, drained","cannellini",1],["4 oz baby spinach","spinach",115],["1 tbsp olive oil","oil",1],["1¼ cups dry whole-wheat orzo","orzo",225],["¼ cup grated parmesan","parm",25],["3 garlic cloves, 1 tsp Italian seasoning, salt, pepper",null,0]],
-  steps:["Heat the oven to 400°F. Mix the turkey, egg, oats, 1 garlic clove, Italian seasoning and salt. Roll 16 meatballs and bake 18–20 minutes, to 165°F.","In a pot, warm the olive oil with the rest of the garlic. Add the tomatoes and beans and simmer 10 minutes.","Add the meatballs and spinach and simmer 5 more minutes.","Cook the orzo, then portion it with 4 meatballs and sauce per container. Add the parmesan when you serve it."],
-  store:"Microwave 2–3 minutes. The meatballs and sauce freeze well."},
- {id:"shawarma",name:"Turkey Shawarma Bowls",tag:"Turkey",time:"40 min + marinate",serv:4,
-  ing:[["2 lb turkey breast tenderloins, cut in strips","tbreast",907],["2 tbsp olive oil (1 for turkey, 1 for salad)","oil",2],["1¼ cups dry brown rice","rice",235],["Salad: 1 cucumber, 2 tomatoes, ¼ red onion, parsley, lemon","veg",350],["½ cup hummus (2 tbsp per bowl)","hummus",8],["¾ cup plain nonfat Greek yogurt + garlic + lemon (sauce)","yogurt",0.75],["2 tsp cumin, 2 tsp paprika, 1 tsp turmeric, ½ tsp cinnamon, garlic, salt",null,0]],
-  steps:["Toss the turkey strips with 1 tbsp olive oil, the spices, garlic, lemon juice and salt. Marinate at least 15 minutes, or overnight.","Spread on a sheet pan and roast at 425°F for 15–18 minutes, until it reaches 165°F. Turkey breast is lean, so don't overcook it.","Cook the rice. Chop the salad and dress it with the other 1 tbsp olive oil, lemon and salt.","Portion the turkey and rice. Keep the salad, hummus and yogurt sauce in separate cups so they stay fresh."],
-  store:"Microwave the turkey and rice 90 seconds with a splash of water so the turkey stays moist. Add the salad and sauces cold."}
-];
-
-/* Fish nights (Wed + Fri), single serving, cooked fresh */
-const FISH=[
- {name:"Sheet-Pan Salmon & Potatoes",time:"30 min",
-  ing:[["6 oz salmon fillet","salmon",170],["7 oz baby potatoes, halved","potato",200],["5 oz green beans","greenbean",150],["1 tsp olive oil","oil",0.33],["Lemon, dill, garlic, salt",null,0]],
-  steps:["Roast the potatoes with the oil at 425°F for 15 minutes.","Add the salmon and green beans to the pan with lemon, dill and salt. Roast 12 more minutes."]},
- {name:"Lemon Garlic Shrimp & Couscous",time:"15 min",
-  ing:[["8 oz raw peeled shrimp","shrimp",227],["⅓ cup dry whole-wheat couscous","couscous",60],["1 zucchini, sliced","veg",200],["2 tsp olive oil","oil",0.67],["Garlic, lemon, red pepper flakes, parsley",null,0]],
-  steps:["Pour ½ cup boiling water over the couscous, cover, and let it sit 5 minutes.","Sauté the zucchini in the oil for 3 minutes. Add the shrimp, garlic and pepper flakes and cook 3–4 minutes until pink. Finish with lemon and parsley."]},
- {name:"Baked Cod with Tomato–Olive Relish",time:"20 min",
-  ing:[["8 oz cod fillet","cod",227],["⅓ cup dry quick-cook farro","farro",60],["1 cup cherry tomatoes, halved","veg",150],["6 Kalamata olives, chopped","olives",6],["Side salad: 3 cups greens","veg",100],["1 tbsp olive oil (relish + salad)","oil",1],["Lemon, garlic, oregano",null,0]],
-  steps:["Cook the farro (about 10 minutes for quick-cook).","Top the cod with the tomatoes, olives, garlic, oregano and half the oil. Bake at 400°F for 12–15 minutes, until it flakes.","Dress the greens with the rest of the oil and lemon."]},
- {name:"Grilled Trout & Quinoa",time:"20 min",
-  ing:[["6 oz rainbow trout fillet","trout",170],["⅓ cup dry quinoa","quinoa",60],["1 bunch asparagus (5 oz)","asparagus",150],["1 tsp olive oil","oil",0.33],["Lemon, garlic, salt",null,0]],
-  steps:["Simmer the quinoa in ⅔ cup water for 15 minutes.","Grill or pan-sear the trout skin-side down for 4 minutes, flip, and cook 2 more. Cook the asparagus alongside with the oil. Finish with lemon."]}
-];
-
-/* Red meat night (Sat), 1x per week */
-const RED=[
- {name:"Grilled Sirloin, Sweet Potato & Greek Salad",time:"35 min",
-  ing:[["6 oz top sirloin","sirloin",170],["1 medium sweet potato (9 oz), cubed and roasted","sweetpot",250],["Greek salad: cucumber, tomato, red onion, peppers","veg",200],["1 oz feta","feta",1],["1 tbsp olive oil + red wine vinegar","oil",1]],
-  steps:["Roast the sweet potato at 425°F for 25 minutes.","Grill the steak to 130–135°F for medium-rare and rest 5 minutes.","Toss the salad with the oil, vinegar, oregano and feta."]},
- {name:"Beef Kofta Pita",time:"25 min",
-  ing:[["6 oz 93% lean ground beef","beef93",170],["1 whole-wheat pita","pita",1],["½ cup nonfat Greek yogurt (tzatziki)","yogurt",0.5],["Tomato-cucumber salad","veg",200],["Onion, garlic, parsley, cumin, cinnamon",null,0]],
-  steps:["Mix the beef with grated onion, garlic, parsley, cumin, a pinch of cinnamon and salt. Shape 3 logs on skewers.","Grill 8–10 minutes, turning, until they reach 160°F.","Stuff the pita with the kofta, salad and tzatziki."]},
- {name:"Rosemary Pork Tenderloin & Potatoes",time:"35 min",
-  ing:[["6 oz pork tenderloin","pork",170],["7 oz baby potatoes","potato",200],["7 oz broccoli","broccoli",200],["2 tsp olive oil","oil",0.67],["Rosemary, garlic, Dijon",null,0]],
-  steps:["Rub the pork with Dijon, rosemary, garlic and salt.","Roast it with the potatoes and broccoli (tossed in the oil) at 425°F for 20–25 minutes, until the pork reaches 145°F. Rest 5 minutes."]},
- {name:"Flank Steak & White Bean Arugula Salad",time:"25 min",
-  ing:[["6 oz flank steak","flank",170],["½ can cannellini beans","cannellini",0.5],["Arugula + cherry tomatoes","veg",150],["1 tbsp olive oil + lemon","oil",1],["2 tbsp shaved parmesan","parm",10]],
-  steps:["Season the steak and grill it hot, 4–5 minutes per side. Rest 5 minutes and slice thin against the grain.","Toss the arugula, tomatoes and beans with the oil, lemon and salt. Top with the steak and parmesan."]}
-];
-
-const DOW=["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];
-const localDay=Math.floor(Date.UTC(now.getFullYear(),now.getMonth(),now.getDate())/864e5);
-const wIdx=Math.floor((localDay-3)/7); /* weeks start Sunday */
-const wKey="w"+wIdx;
-let prepPick=store.get("dq_prep",{});
-const prepIdx=()=>prepPick[wKey]!=null?prepPick[wKey]:((wIdx%PREP.length)+PREP.length)%PREP.length;
-const mod=(a,n)=>((a%n)+n)%n;
-const fishWed=FISH[mod(2*wIdx,FISH.length)],fishFri=FISH[mod(2*wIdx+1,FISH.length)],redSat=RED[mod(wIdx,RED.length)];
-function dinnerFor(d){
-  const p=PREP[prepIdx()];
-  if(d===3)return {type:"Fish",r:fishWed,m:macros(fishWed.ing.map(i=>[i[1],i[2]]))};
-  if(d===5)return {type:"Fish",r:fishFri,m:macros(fishFri.ing.map(i=>[i[1],i[2]]))};
-  if(d===6)return {type:"Red meat",r:redSat,m:macros(redSat.ing.map(i=>[i[1],i[2]]))};
-  return {type:"Prep",r:p,m:macros(p.ing.map(i=>[i[1],i[2]]),p.serv)};
-}
-const r0=v=>Math.round(v);
-const mline=m=>`${r0(m[0])} kcal · ${r0(m[1])}P · ${r0(m[2])}C · ${r0(m[3])}F`;
-const ingList=r=>`<ul class="ing">${r.ing.filter(i=>i[0]).map(i=>`<li>${esc(i[0])}</li>`).join("")}</ul>`;
-const stepList=r=>`<ol class="steps">${r.steps.map(s=>`<li>${esc(s)}</li>`).join("")}</ol>`;
-function bar(label,val,tgt,unit){
-  const pct=Math.min(100,val/tgt*100);
-  return `<div class="bar"><div class="bar-top"><span>${label}</span><span class="mono">${r0(val)} / ${tgt}${unit}</span></div><div class="track"><div class="fill" style="width:${pct}%"></div></div></div>`;
-}
-function renderFuel(){
-  const d=now.getDay(),din=dinnerFor(d);
-  const fixedM=FIXED.map(f=>macros(f.items));
-  const tot=[0,0,0,0,0];[...fixedM,din.m].forEach(m=>m.forEach((v,i)=>tot[i]+=v));
-  $("fTargets").innerHTML=[["Calories",TARGET.k,""],["Protein",TARGET.p,"g"],["Carbs",TARGET.c,"g"],["Fat",TARGET.f,"g"]].map(x=>`<div class="stat"><b>${x[1].toLocaleString()}${x[2]}</b><span>${x[0]}</span></div>`).join("");
-  const rows=FIXED.map((f,i)=>`<div class="meal"><div class="when">${f.when}</div><div class="nm"><b>${esc(f.name)}</b><span>${esc(f.detail)}</span><span class="mono">${mline(fixedM[i])}</span></div></div>`);
-  rows.splice(3,0,`<div class="meal dinner"><div class="when">Dinner</div><div class="nm"><b>${esc(din.r.name)}</b><span><span class="tag">${din.type}</span>${din.type==="Prep"?" Heat up a container.":" Cook fresh, "+esc(din.r.time)+"."}</span><span class="mono">${mline(din.m)}</span></div></div>`);
-  $("fToday").innerHTML=rows.join("");
-  $("fTotals").innerHTML=bar("Calories",tot[0],TARGET.k,"")+bar("Protein",tot[1],TARGET.p,"g")+bar("Carbs",tot[2],TARGET.c,"g")+bar("Fat",tot[3],TARGET.f,"g")+bar("Fiber",tot[4],TARGET.fi,"g+");
-  const gap=TARGET.p-tot[1];
-  $("fGap").textContent=gap>15?`About ${r0(gap)} g short on protein today. Add a second scoop of whey or another cup of Greek yogurt.`:"";
-  $("fGap").hidden=gap<=15;
-  /* week */
-  $("fWeek").innerHTML=DOW.map((n,i)=>{const x=dinnerFor(i);return `<div class="wk${i===d?" now":""}"><span class="dw">${n}</span><span class="dn">${esc(x.r.name)}</span><span class="tag">${x.type}</span></div>`}).join("");
-  /* prep picker + card */
-  const pi=prepIdx(),p=PREP[pi],pm=macros(p.ing.map(i=>[i[1],i[2]]),p.serv);
-  $("fPick").innerHTML=PREP.map((r,i)=>`<button aria-pressed="${i===pi}" data-i="${i}">${esc(["Salmon Cakes","Lentil Stew","Turkey Meatballs","Turkey Shawarma"][i])}<small>${r.tag}</small></button>`).join("");
-  $("fPick").querySelectorAll("button").forEach(b=>b.onclick=()=>{prepPick={[wKey]:+b.dataset.i};store.set("dq_prep",prepPick);renderFuel();renderFuelTeaser()});
-  $("fPrep").innerHTML=`<h3>${esc(p.name)}</h3><div class="note">${p.serv} servings · ${esc(p.time)} · Sun, Mon, Tue, Thu</div><div class="mono per">Per serving: ${mline(pm)}</div>${p.note?`<p class="warn">${esc(p.note)}</p>`:""}<div class="label">Ingredients</div>${ingList(p)}<div class="label">Steps</div>${stepList(p)}<p class="note">${esc(p.store)} Cooked Sunday, it's good through Thursday (4 days). If you'd rather play it safe, freeze Thursday's container and move it to the fridge Wednesday night.</p>`;
-  /* fresh nights */
-  const fresh=[["Wednesday · Fish",fishWed],["Friday · Fish",fishFri],["Saturday · Red meat",redSat]];
-  $("fFresh").innerHTML=fresh.map(([lab,r])=>`<details class="rec"><summary><span class="label">${lab}</span><b>${esc(r.name)}</b><span class="mono">${mline(macros(r.ing.map(i=>[i[1],i[2]])))} · ${esc(r.time)}</span></summary>${ingList(r)}${stepList(r)}</details>`).join("");
-  /* groceries */
-  const g=[
-   ["Daily staples (whole week)",["Old-fashioned oats (about 3½ cups)","Chia seeds","Brown sugar","1% milk, ½ gallon","Eggs, 14","Liquid egg whites, 32 oz carton","Whole-grain bread","Lightly salted almonds, 7 oz","Whey protein","Apples (or oranges/pears), 7","Plain nonfat Greek yogurt, 7 cups (two 32 oz tubs)","Berries, about 3½ cups (fresh or frozen)"]],
-   ["Prep: "+p.name,p.ing.filter(i=>i[0]).map(i=>i[0])],
-   ["Wednesday: "+fishWed.name,fishWed.ing.map(i=>i[0])],
-   ["Friday: "+fishFri.name,fishFri.ing.map(i=>i[0])],
-   ["Saturday: "+redSat.name,redSat.ing.map(i=>i[0])],
-   ["Pantry check",["Extra-virgin olive oil","Lemons","Garlic","Dried oregano, cumin, paprika","Salt and pepper"]]
-  ];
-  $("fGrocery").innerHTML=g.map(([h,l])=>`<div class="label">${esc(h)}</div><ul class="ing">${l.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`).join("");
-}
-function renderFuelTeaser(){const x=dinnerFor(now.getDay());$("fTeaser").textContent=`${x.r.name} (${x.type.toLowerCase()})`}
-
 /* ---------- Tabs ---------- */
 function tab(n){
   document.querySelectorAll("nav button").forEach(b=>b.setAttribute("aria-selected",b.dataset.tab===n));
-  ["today","body","lift","fuel","dnd"].forEach(t=>$(t+"-p").hidden=t!==n);
+  ["today","body","lift","dnd"].forEach(t=>$(t+"-p").hidden=t!==n);
   window.scrollTo({top:0});
 }
 document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>tab(b.dataset.tab));
-$("goLift").onclick=()=>tab("lift");$("goDnd").onclick=()=>tab("dnd");$("goBody").onclick=()=>tab("body");$("goFuel").onclick=()=>tab("fuel");
-renderNext();renderLift();renderDnd();renderFuel();renderFuelTeaser();
+$("goLift").onclick=()=>tab("lift");$("goDnd").onclick=()=>tab("dnd");$("goBody").onclick=()=>tab("body");
+renderNext();renderLift();renderDnd();
 </script>
 </body>
 </html>
