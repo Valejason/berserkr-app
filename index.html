@@ -131,6 +131,20 @@ details.form .mist{font-size:.85rem;color:var(--muted);display:flex;flex-directi
 .wu.on{color:var(--muted);text-decoration:line-through}
 .wu.on .box{background:var(--good);border-color:var(--good)}
 .phase{background:var(--surface);border:1px solid var(--brass);border-radius:12px;padding:12px 14px}
+.wt{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:6px;font-size:.85rem;color:var(--muted)}
+.wt input{width:72px;font:600 .95rem var(--mono);padding:5px 8px;border:1px solid var(--line);border-radius:6px;background:var(--surface);color:var(--ink)}
+.wt .wh{font-size:.82rem}
+.ex .nm .wt .wh b{display:inline;color:var(--good)}
+.quiz{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px;display:flex;flex-direction:column;gap:14px}
+.qq p{margin:0 0 8px;font-weight:600}
+.qq .rv{display:block;font:600 .72rem var(--body);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:2px}
+.qopts{display:flex;flex-direction:column;gap:6px}
+.qopt{text-align:left;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);font:500 .98rem var(--body);cursor:pointer}
+.qopt:disabled{cursor:default}
+.qopt.right{border-color:var(--good);box-shadow:0 0 0 2px var(--good) inset}
+.qopt.wrong{border-color:var(--bad);box-shadow:0 0 0 2px var(--bad) inset}
+.qscore{font:700 1.05rem var(--display);color:var(--accent)}
+.fact p+p{margin-top:10px;padding-top:10px;border-top:1px solid var(--line)}
 @media (prefers-reduced-motion:reduce){.die svg{transition:none}}
 
 </style>
@@ -151,7 +165,7 @@ details.form .mist{font-size:.85rem;color:var(--muted);display:flex;flex-directi
   <section id="today-p">
     <div class="quote exist"><div class="label">Existential</div><p id="q1"></p><cite id="q1a"></cite></div>
     <div class="quote genji"><div class="label">Overwatch</div><p id="q2"></p><cite id="q2a"></cite></div>
-    <div class="fact"><div class="label">Fun fact for the boys</div><p id="fact"></p></div>
+    <div class="fact"><div class="label">Fun facts for the boys</div><p id="fact"></p><p id="fact2"></p></div>
     <div class="fact teaser"><div><div class="label">Body read</div><p id="bTeaser"></p></div><button class="btn ghost" id="goBody">Read</button></div>
     <hr>
     <div><div class="label">Up next</div><h2 id="nextDay"></h2><div class="cardio" id="nextNote"></div></div>
@@ -167,9 +181,17 @@ details.form .mist{font-size:.85rem;color:var(--muted);display:flex;flex-directi
       <div class="practice"><div class="label">Today's practice</div><p id="bPrac"></p></div>
       <p class="src" id="bSrc"></p>
     </article>
+    <article class="read" id="read2" hidden>
+      <div class="label" id="b2Label"></div>
+      <h2 id="b2Title"></h2>
+      <p class="txt" id="b2Text"></p>
+      <div class="practice"><div class="label">Practice</div><p id="b2Prac"></p></div>
+      <p class="src" id="b2Src"></p>
+    </article>
+    <div class="quiz" id="quiz" hidden></div>
     <div class="row"><button class="btn" id="bDone">I read it today</button><span class="chap" id="bStreak"></span></div>
-    <div class="row"><button class="btn ghost" id="bPrev">‹ Previous</button><button class="btn ghost" id="bNext">Next ›</button><button class="btn ghost" id="bBack">Back to today</button></div>
-    <p class="note">A new set of reads every month, one for each day. These support the work on worry. They don't replace a doctor for something new that lasts or keeps getting worse.</p>
+    <div class="row"><button class="btn ghost" id="bPrev">‹ Previous day</button><button class="btn ghost" id="bNext">Next day ›</button><button class="btn ghost" id="bBack">Back to today</button></div>
+    <p class="note">Two reads a day and a quick quiz to lock them in, with a new set every month. These support the work on worry. They don't replace a doctor for something new that lasts or keeps getting worse.</p>
   </section>
 
   <section id="lift-p" hidden>
@@ -279,7 +301,44 @@ const FACTS=[
 const eq=EXIST[dayNum%EXIST.length],oq=OW[dayNum%OW.length];
 $("q1").textContent="“"+eq[0]+"”";$("q1a").textContent=eq[1];
 $("q2").textContent="“"+oq[0]+"”";$("q2a").textContent=oq[1]+", Overwatch";
-$("fact").textContent=FACTS[dayNum%FACTS.length];
+FACTS.push(
+ "When it gets too dry, a snail can seal itself inside its shell and rest for months until the rain comes back.",
+ "Cows have best friends and get stressed when they're apart.",
+ "A blue whale's heart is about the size of a small car.",
+ "Koalas sleep up to 20 hours a day.",
+ "Starfish don't have brains, and they can regrow lost arms.",
+ "A cheetah can go from standing still to 60 miles per hour in about three seconds.",
+ "Giraffes have the same number of neck bones as people: seven.",
+ "Kangaroos can't walk backwards.",
+ "Frogs drink water through their skin instead of their mouths.",
+ "An ostrich's eye is bigger than its brain.",
+ "A group of owls is called a parliament.",
+ "Squirrels plant thousands of trees by forgetting where they buried their nuts.",
+ "Penguins can't fly, but they \"fly\" underwater with their wings.",
+ "Bees do a special dance to tell other bees where to find flowers.",
+ "Tigers have striped skin, not just striped fur.",
+ "Rats laugh when they're tickled, but the sound is too high for people to hear.",
+ "The Moon is slowly moving away from Earth, about 1.5 inches every year.",
+ "You can't hum while holding your nose closed. Try it!",
+ "Lightning strikes somewhere on Earth about 40 to 50 times every second.",
+ "There's a planet, Neptune, where the winds blow faster than a jet plane.",
+ "Some turtles can breathe through their butts in the winter.",
+ "Arctic terns fly from the Arctic to Antarctica and back every year, the longest trip of any animal.",
+ "An octopus can squeeze through any hole bigger than its beak.",
+ "The tongue of a blue whale weighs about as much as an elephant.",
+ "Hippos can't swim. They walk or bounce along the bottom of rivers.",
+ "Seahorse dads are the ones who carry the babies.",
+ "A day on Mars is just a little longer than a day on Earth: about 24 hours and 37 minutes.",
+ "Your nose can tell apart a huge number of smells, possibly more than a trillion.",
+ "Sound travels about four times faster in water than in air.",
+ "Woodpeckers wrap their long tongues around their skulls to protect their brains.",
+ "The Great Wall of China isn't visible from space with just your eyes.",
+ "Bees visit around 2 million flowers to make just one pound of honey.",
+ "Male lions sleep up to 20 hours a day.",
+ "Earth is the only planet not named after a god.",
+ "Sweden has about 267,000 islands, more than almost any country on Earth."
+);
+$("fact").textContent=FACTS[(2*dayNum)%FACTS.length];$("fact2").textContent=FACTS[(2*dayNum+1)%FACTS.length];
 
 /* ---------- Workout (BERSERKR Block 1) ---------- */
 /* Exercise: [slot, name, sets, reps, rest, cue, formKey] */
@@ -292,46 +351,9 @@ const FORM={
  rdl:{t:"Romanian deadlift",s:["Feet hip-width, soft knees that stay at the same bend.","Push your hips straight back, like closing a car door with your butt.","Bar or dumbbells slide down the thighs, close to the legs.","Stop when the hamstrings are tight (usually mid-shin), back flat.","Drive the hips forward and squeeze the glutes to stand."],m:[["Rounding the lower back to reach lower","Stop at the hamstring stretch, not the floor"],["Bending the knees into a squat","Knees stay soft and fixed; hips do the work"],["Weight drifting forward","Lats tight, keep it close to your legs"]]},
  legpress:{t:"Leg press (knee-friendly)",s:["Feet high and shoulder-width or wider on the platform.","Lower back pressed into the pad the whole set.","Lower only as far as is pain-free and your hips don't curl up.","Knees track over the toes, never caving in.","Press through the heels; stop just short of locking the knees."],m:[["Going too deep, lower back rounds","Shorter range; mark where to stop"],["Locking out the knees","Leave a slight bend at the top"],["Feet low on the platform","Move them up to take load off the knees"]]},
  crunch:{t:"Standing cable crunch",s:["Rope on a high pulley, face away, hands by your forehead.","Hips stay still, slight knee bend only.","Curl the ribs down toward the pelvis.","Exhale hard at the bottom and squeeze 1 second.","Uncurl slowly, stop before the stack rests."],m:[["Hinging at the hips","Imagine rolling up a poster with your spine"],["Pulling with the arms","Hands stay glued to your head"],["Going heavy and fast","Moderate weight, 2-second lowering"]]},
+ squat:{t:"Barbell back squat",s:["Bar on your upper back, not your neck; feet shoulder-width, toes turned out a little.","Big breath into your belly and brace before every rep.","Sit down between your hips, knees tracking over your toes.","Go as deep as you can with a flat back, at least thighs parallel.","Drive up through the whole foot, chest and hips rising together."],m:[["Knees caving in","Push the knees out over the toes"],["Heels lifting","Sit back more, or use small plates under the heels"],["Chest dropping on the way up","Lighter weight, lead with the chest"]]},
  walk:{t:"Incline treadmill walk",s:["Hands off the rails.","Tall posture, slight forward lean from the ankles.","Short, quick steps.","Land mid-foot, under your hips.","Breathe through the nose to set a sustainable pace."],m:[["Holding the rails","Lower the incline or speed until you can let go"],["Incline too steep for your knees","Cap at 10–12%; add time before incline"],["Leaning back or over-striding","Shorter steps, eyes forward"]]}
 };
-const LEG_PHASES=[
- {name:"Calm",walk:"flat, 0–2% incline",ex:[
-  ["A","Heel-press holds",5,"10 sec","0:45","Build from 30% up to 70% effort"],
-  ["B","Glute bridges",2,"10","1:00","Squeeze 1 sec at the top"],
-  ["C","Standing calf raises",3,"15","1:00","Full stretch at the bottom"],
-  ["D1","Side-lying hip abduction",2,"15–20 / side","none","Toes forward, slow"],
-  ["D2","Dead bug",3,"10 / side","1:00 after pair","Low back flat on the floor"]]},
- {name:"Rebuild",walk:"max 5% incline",ex:[
-  ["A","Leg press",3,"10–12","2:00","Feet high, pain-free range","legpress"],
-  ["B1","Slow eccentric leg curl",3,"8 / side","none","Up with both legs, 3–4 sec down with one"],
-  ["B2","Single-leg bridge",3,"8 / side","1:00 after pair","Hips level"],
-  ["C1","Partial DB RDL, light",3,"12","none","Stop well before the stretch gets strong","rdl"],
-  ["C2","Calf raise",3,"12–15","1:00 after pair","Pause at the top"],
-  ["D1","Side-lying hip abduction",2,"15–20 / side","none","Toes forward, slow"],
-  ["D2","Dead bug",3,"10 / side","1:00 after pair","Low back flat on the floor"]]},
- {name:"Load",walk:"max 8% incline",ex:[
-  ["A","DB RDL",3,"10","2:00","3-sec lower","rdl"],
-  ["B1","Leg press",3,"10–12","none","Feet high, pain-free range","legpress"],
-  ["B2","Calf raise",3,"12–15","1:30 after pair","Pause at the top"],
-  ["C1","Hip thrust",3,"10","none","Chin tucked, ribs down"],
-  ["C2","Slow eccentric leg curl",3,"8–10","1:30 after pair","3–4 sec on the way down"],
-  ["D1","Single-leg RDL, light",2,"8 / side","none","Hold something for balance if needed"],
-  ["D2","Dead bug",3,"10 / side","1:00 after pair","Low back flat on the floor"]]},
- {name:"Strong",walk:null,ex:[
-  ["A","Romanian deadlift",3,"8–10","2:00","3-sec lower","rdl"],
-  ["B1","Leg press",3,"10–12","none","Feet high, pain-free range","legpress"],
-  ["B2","Calf raise",3,"12–15","1:30 after pair","Pause at the top"],
-  ["C1","Hip thrust",3,"10","none","Chin tucked, ribs down"],
-  ["C2","Slow eccentric leg curl",3,"6–8","1:30 after pair","3–4 sec on the way down"],
-  ["D1","Single-leg RDL",2,"8 / side","none","Hips square"],
-  ["D2","Dead bug",3,"10 / side","1:00 after pair","Low back flat on the floor"]]}
-];
-const PHASE_UP=[
- "Sitting and bending forward feel normal · no pain walking or on stairs · heel-press holds at ~70% feel easy",
- "Everyday life pain-free for a week · single-leg bridges 3 × 8 pain-free · partial DB RDLs easy with a clean next morning",
- "Full-range DB RDL 3 × 10 pain-free · single-leg RDL steady · two legs sessions in a row with a clean next morning",
- null
-];
 const PLAN=[
  {name:"Push",dow:"Mon",focus:"Chest, shoulders, triceps",
   warm:["Arm circles, 10 each way","Incline push-ups on a bench, 10","Light cable face pulls, 15","Light DB lateral raises, 12","Incline press ramp-up: 8 @ ~50%, 5 @ ~75%"],
@@ -353,8 +375,15 @@ const PLAN=[
       ["E1","EZ-bar or DB curl",3,"10–12","none","No swinging"],
       ["E2","Hammer curl",2,"12","none","Thumbs up"],
       ["E3","Hanging knee raise (or captain's chair)",3,"10–15","1:00 after round","Curl the hips up, no swinging"]]},
- {name:"Legs",dow:"Thu",focus:"Knee-friendly, hip-dominant · hamstring rebuild",legs:true,
-  warm:["Leg swings front-to-back, 10/leg","Leg swings side-to-side, 10/leg","Glute bridges, 2 × 10","Bodyweight good mornings, 10 slow","Light leg curls, 2 × 15","RDL ramp-up: 8 @ ~50%, 5 @ ~75% (Phase 3 and up)"]},
+ {name:"Legs",dow:"Thu",focus:"Quads, hamstrings, glutes, calves",
+  warm:["Leg swings front-to-back, 10/leg","Leg swings side-to-side, 10/leg","Bodyweight squats, 10","Glute bridges, 10","Light leg curls, 15","Squat ramp-up: 8 @ ~50%, 5 @ ~75%"],
+  ex:[["A","Barbell back squat (or hack squat)",3,"6–8","2:30","Brace, sit between the hips","squat"],
+      ["B","Romanian deadlift",3,"8–10","2:00","3-sec lower","rdl"],
+      ["C1","Leg press",3,"10–12","none","Full range, no lockout","legpress"],
+      ["C2","Seated or lying leg curl",3,"10–12","1:30 after pair","Pause at the squeeze"],
+      ["D1","Walking lunges (dumbbells)",2,"10 / leg","none","Long step, upright torso"],
+      ["D2","Standing calf raise (Smith machine or DB)",3,"12–15","1:00 after pair","Full stretch, pause at the top"],
+      ["E","Hanging knee raise (or dead bug)",3,"10–15","1:00","Curl the hips up, no swinging"]]},
  {name:"Full Body V-taper",dow:"Sat",focus:"Back, shoulders, upper chest, arms",
   warm:["Arm circles + leg swings, 10 each","Glute bridges, 10","Light cable face pulls, 15","Pulldown ramp-up: 8 @ ~50%, 5 @ ~75%"],
   ex:[["A","Neutral-grip pulldown (or assisted pull-up)",3,"8–10","2:00","Elbows to back pockets","pulldown"],
@@ -377,23 +406,35 @@ let sel=store.get("dq_next",0);
 let doneSets=store.get("dq_sets2",{});
 let warmDone=store.get("dq_warm",{});
 let week=store.get("dq_week",1);
-let phase=store.get("dq_phase",1);
+let weights=store.get("dq_wt",{});
+/* New week (starts Monday): clear checkmarks and move to the next block week */
+const wkNow=Math.floor((Date.UTC(now.getFullYear(),now.getMonth(),now.getDate())/864e5-4)/7);
+const wkLast=store.get("dq_wkstamp",null);
+if(wkLast!==wkNow){
+  if(wkLast!=null){doneSets={};warmDone={};sel=0;week=week%4+1;store.set("dq_sets2",doneSets);store.set("dq_warm",warmDone);store.set("dq_next",sel);store.set("dq_week",week)}
+  store.set("dq_wkstamp",wkNow);
+}
+function wtInfo(name){
+  const h=weights[name]||[],cur=h.find(x=>x.wk===wkNow),past=h.filter(x=>x.wk<wkNow);
+  const last=past.length?past[past.length-1].w:null,best=h.length?Math.max(...h.map(x=>x.w)):null;
+  let t=[];
+  if(last!=null)t.push(`Last week: ${last} lb`);
+  if(best!=null&&(cur||last!=null))t.push(cur&&cur.w>=best&&last!=null&&cur.w>last?`<b>New best ↑</b>`:`Best: ${best} lb`);
+  if(past.length>1)t.push(past.slice(-4).map(x=>x.w).join(" → "));
+  return {cur:cur?cur.w:"",last,txt:t.join(" · ")};
+}
 function exFor(i){
   const d=PLAN[i];
-  let ex=d.legs?LEG_PHASES[phase-1].ex:d.ex;
-  if(!d.legs&&phase<3)ex=ex.map(e=>e[1].startsWith("Back extension")?["D2","Glute bridges (in place of back extension until Phase 3)",2,"12","1:00 after pair","Squeeze 1 sec at the top"]:e);
-  const prog=!d.legs||phase>=3;
-  return ex.map(e=>{
+  return d.ex.map(e=>{
     let s=e[2];
     if(week===4)s=2;
-    else if(week>=2&&prog&&(e[0]==="A"||e[0]==="B"))s=s+1;
+    else if(week>=2&&(e[0]==="A"||e[0]==="B"))s=s+1;
     return {slot:e[0],name:e[1],sets:s,reps:e[3],rest:e[4],cue:e[5],form:e[6]};
   });
 }
 function walkFor(i){
-  const w=WEEKS[week-1],lp=PLAN[i].legs?LEG_PHASES[phase-1].walk:null;
-  const mph=w.walk[0].toFixed(1);
-  return lp?`15 min uphill walk, ${mph} mph, ${lp}`:`15 min uphill walk, ${mph} mph, ${w.walk[1]} incline`;
+  const w=WEEKS[week-1];
+  return `15 min uphill walk, ${w.walk[0].toFixed(1)} mph, ${w.walk[1]} incline`;
 }
 function formHTML(k){
   const f=FORM[k];if(!f)return "";
@@ -410,26 +451,25 @@ function renderLift(){
   const d=PLAN[sel],w=WEEKS[week-1],ex=exFor(sel),s=doneSets[sel]||{},wd=warmDone[sel]||{};
   $("dayTitle").textContent=`${d.dow} · ${d.name}`;
   $("dayNote").textContent=`${d.focus}. Week ${w.n}: ${w.focus}. ${w.effort}.`;
-  /* legs phase */
-  if(d.legs){
-    const up=PHASE_UP[phase-1];
-    $("phaseBox").hidden=false;
-    $("phaseBox").innerHTML=`<div class="label">Hamstring rebuild</div><div class="days" style="margin-top:6px">${LEG_PHASES.map((p,i)=>`<button aria-pressed="${i+1===phase}" data-p="${i+1}">Phase ${i+1}<small>${p.name}</small></button>`).join("")}</div>
-      ${up?`<p class="note" style="margin-top:8px"><b>Move up when:</b> ${esc(up)}</p>`:""}
-      <p class="note" style="margin-top:6px">Discomfort ≤3/10 during, and no worse next morning. If it flares, drop back a phase for a week. No lunges, deep squats, leg extensions or kneeling work.${phase<3?" Weekly set increases start in Phase 3.":""}</p>`;
-    $("phaseBox").querySelectorAll("button").forEach(b=>b.onclick=()=>{phase=+b.dataset.p;store.set("dq_phase",phase);renderLift()});
-  }else $("phaseBox").hidden=true;
+  $("phaseBox").hidden=true;
   /* walk + warm-up */
-  $("walkTxt").innerHTML=`${esc(walkFor(sel))}. ${d.legs&&phase<3?"Build up to it over the first few minutes.":"Start at 3% and add 2% each minute until you reach it."}${d.legs&&phase>=3?" Drop 2% if knees or hamstrings feel it.":""}${formHTML("walk")}`;
+  $("walkTxt").innerHTML=`${esc(walkFor(sel))}. Start at 3% and add 2% each minute until you reach it.${formHTML("walk")}`;
   $("warmList").innerHTML=d.warm.map((x,i)=>`<button class="wu${wd[i]?" on":""}" data-w="${i}"><span class="box"></span>${esc(x)}</button>`).join("");
   $("warmList").querySelectorAll(".wu").forEach(b=>b.onclick=()=>{warmDone[sel]=warmDone[sel]||{};warmDone[sel][b.dataset.w]=!warmDone[sel][b.dataset.w];store.set("dq_warm",warmDone);b.classList.toggle("on")});
   /* lifts */
   $("exList").innerHTML=ex.map(e=>{
     const sup=/\d/.test(e.slot);
-    return `<div class="ex"><span class="slot${sup?" sup":""}">${e.slot}</span><div class="nm"><b>${esc(e.name)}</b><span>${e.sets} × ${esc(e.reps)} · rest ${esc(e.rest)}</span><span class="cue">${esc(e.cue)}</span>${formHTML(e.form)}</div><div class="sets">${Array.from({length:e.sets},(_,k)=>`<button class="${s[e.slot+"-"+k]?"on":""}" data-k="${e.slot}-${k}" aria-label="${esc(e.name)} set ${k+1}">${k+1}</button>`).join("")}</div></div>`;
+    return `<div class="ex"><span class="slot${sup?" sup":""}">${e.slot}</span><div class="nm"><b>${esc(e.name)}</b><span>${e.sets} × ${esc(e.reps)} · rest ${esc(e.rest)}</span><span class="cue">${esc(e.cue)}</span>${(()=>{const w=wtInfo(e.name);return `<div class="wt"><label>Weight <input inputmode="decimal" data-n="${esc(e.name)}" value="${w.cur}" placeholder="${w.last??"lb"}"> lb</label><span class="wh">${w.txt}</span></div>`})()}${formHTML(e.form)}</div><div class="sets">${Array.from({length:e.sets},(_,k)=>`<button class="${s[e.slot+"-"+k]?"on":""}" data-k="${e.slot}-${k}" aria-label="${esc(e.name)} set ${k+1}">${k+1}</button>`).join("")}</div></div>`;
   }).join("");
   $("exList").querySelectorAll(".sets button").forEach(b=>b.onclick=()=>{
     doneSets[sel]=doneSets[sel]||{};doneSets[sel][b.dataset.k]=!doneSets[sel][b.dataset.k];store.set("dq_sets2",doneSets);b.classList.toggle("on");
+  });
+  $("exList").querySelectorAll(".wt input").forEach(inp=>inp.onchange=()=>{
+    const n=inp.dataset.n,v=parseFloat(inp.value.replace(",","."));
+    let h=(weights[n]||[]).filter(x=>x.wk!==wkNow);
+    if(!isNaN(v)&&v>=0)h.push({w:Math.round(v*10)/10,wk:wkNow,d:dayKey});
+    h.sort((a,b)=>a.wk-b.wk);weights[n]=h.slice(-26);store.set("dq_wt",weights);
+    inp.closest(".wt").querySelector(".wh").innerHTML=wtInfo(n).txt;
   });
   $("finish").textContent="Mark day complete";
 }
@@ -693,31 +733,212 @@ BODY_SETS["2026-11"]=[
  {t:"Anxiety is learned, so it can be unlearned",b:"Fear responses are learned through repetition, and the brain can learn new responses the same way. This is called extinction learning, and it's how exposure therapy works. Each time you feel a sensation and don't check, Google or panic, your brain logs a new lesson: this is safe. Every repetition makes the new lesson stronger.",p:"Count how many times today you let a sensation pass without acting on it.",s:"Craske et al., Behav Res Ther, 2014 (inhibitory learning and exposure)"},
  {t:"Checkups beat checking",b:"Healthy people still see doctors. The difference is planning. They get routine checkups on a schedule and have a clear rule for when to call, like a new symptom that lasts a couple of weeks or clearly gets worse, or anything sudden and severe. Outside of that, there's no checking. CBT for health anxiety uses this approach: decide the rule once so your brain doesn't have to decide every day.",p:"Write your “when I'd call the doctor” rule once. Then trust it.",s:"CBT for health anxiety treatment protocols (Furer & Walker; Taylor & Asmundson, Treating Health Anxiety)"}
 ];
+BODY_SETS["2026-12"]=[
+ {t:"Quiet rooms make noise",b:"In 1953, researchers sat 80 adults with normal hearing in a soundproof room for about five minutes. 75 of them, about 94%, heard buzzing, ringing or humming with no outside source. A 2008 Italian replication found the same in 83% of young adults with normal hearing. Your hearing system always has a little background hum. Silence just lets you notice it.",p:"If you hear a hum or ring in a quiet room tonight, label it “normal ear noise” and let it be there.",s:"Heller & Bergman, Ann Otol Rhinol Laryngol, 1953; Del Bo et al., Otolaryngol Head Neck Surg, 2008"},
+ {t:"Safety behaviors can create health anxiety",b:"In a 2011 experiment, 60 people without health anxiety were split into two groups. One group spent a week doing health-related safety behaviors every day, the kind of checking and precautions health anxiety pushes for. Compared with the control group, their health anxiety and illness beliefs went up. Safety behaviors don't just follow worry. They feed it, and dropping them takes the fuel away.",p:"Name your three most common safety behaviors. Drop the easiest one for today.",s:"Olatunji et al., Behav Res Ther, 2011"},
+ {t:"The jolt as you fall asleep",b:"That sudden jerk as you drift off, sometimes with a feeling of falling, is called a hypnic jerk or sleep start. Up to about 70% of people get them. The exact cause isn't fully known, but they happen at the handover from waking to sleep and show up more with caffeine, stress and too little sleep. Sleep specialists consider them normal and harmless.",p:"If one wakes you tonight, say “sleep start” and let yourself drift back.",s:"Sleep Foundation, Hypnic Jerks; Antelmi et al., Sleep Med, 2016"},
+ {t:"Don't think of a white bear",b:"In a classic 1987 study, Daniel Wegner asked people not to think about a white bear. They couldn't stop it, and when they were later allowed to think about it, the bear came back even more often. Pushing a thought away tends to make it rebound. That's why fighting a health worry often makes it louder. Letting it be there works better than shoving it out.",p:"When a health thought shows up, don't argue or push. Say “there it is” and keep doing what you were doing.",s:"Wegner et al., J Pers Soc Psychol, 1987"},
+ {t:"Cracking joints is just gas",b:"A doctor named Donald Unger cracked the knuckles of his left hand at least twice a day for about 50 years and never cracked his right. When he checked, neither hand had arthritis. A 2011 study of 215 people found no link between knuckle cracking and hand arthritis. A 2015 MRI study filmed the pop in real time: it's a small cavity forming in the fluid inside the joint.",p:"Next time a joint pops during your warm-up, think: “Fluid and gas, not damage.”",s:"Unger, Arthritis Rheum, 1998; deWeber et al., J Am Board Fam Med, 2011; Kawchuk et al., PLOS ONE, 2015"},
+ {t:"Your workout is exposure therapy",b:"Exposure therapy for anxiety often includes interoceptive exposure: bringing on body sensations on purpose, like running in place or spinning in a chair, until they stop feeling scary. A 2015 German trial found exposure therapy that included this kind of work clearly helped people with health anxiety. A pounding heart, heavy breathing and sweat on a hard set are the same sensations. You already handle them four times a week.",p:"On your next hard set, notice your heartbeat and breathing on purpose. Tell yourself: “This is safe. I'm training.”",s:"Weck et al., J Consult Clin Psychol, 2015; Craske & Barlow, Mastery of Your Anxiety and Panic"},
+ {t:"Every step counts",b:"A 2022 Lancet study pooled 15 groups of nearly 47,500 adults. People who walked the most had about half the risk of dying during follow-up compared with those who walked the least. The benefit leveled off around 8,000 to 10,000 steps a day for adults under 60. Your 15-minute walk before every session is real protection, not just a warm-up.",p:"Take your walk today as a gift to your future body. Notice one thing you see on the way.",s:"Paluch et al., Lancet Public Health, 2022"},
+ {t:"Mindfulness helps health anxiety",b:"An Oxford trial in 2012 tested mindfulness-based cognitive therapy for people with health anxiety. Adding MBCT to usual care reduced health anxiety, and the gains held a year later. At one year, about a third of the MBCT group still met the criteria for health anxiety, compared with about three quarters of the usual-care group. Mindfulness trains you to notice a sensation without needing to solve it.",p:"Sit for three minutes. Each time a body sensation pulls you, notice it, then bring attention back to your breath.",s:"McManus et al., J Consult Clin Psychol, 2012"},
+ {t:"Walking grows your brain",b:"In a 2011 study, 120 older adults walked for 40 minutes, three times a week, for a year. Their hippocampus, a brain area key for memory, grew by about 2%. A comparison group that only stretched lost about 1.4% over the same year. The brain isn't fixed. It responds to how you treat it and keeps rebuilding.",p:"On today's walk, remind yourself: “This is building my brain too.”",s:"Erickson et al., PNAS, 2011"},
+ {t:"Exercise lowers anxiety",b:"A 2023 review in the British Journal of Sports Medicine pulled together 97 reviews covering more than 1,000 trials and 128,000 people. Physical activity reliably reduced anxiety, depression and distress. The effects were comparable to, or slightly bigger than, typical effects of therapy or medication. Lifting and walking aren't only for your muscles. They're treatment for worry.",p:"After today's session, rate your anxiety 1–10 and compare it to before.",s:"Singh et al., Br J Sports Med, 2023"},
+ {t:"Coffee and extra beats",b:"Many people assume coffee causes skipped or extra heartbeats. A 2016 study put 24-hour heart monitors on 1,388 older adults and asked about their coffee, tea and chocolate. Regular caffeine intake wasn't linked to more extra beats. The flutters you feel are common, and your usual cup isn't secretly harming your heart.",p:"Enjoy your coffee today without monitoring your pulse afterwards.",s:"Dixit et al., J Am Heart Assoc, 2016"},
+ {t:"Name it to tame it",b:"In a 2007 brain imaging study at UCLA, people looked at emotional faces. When they put a word to the feeling, like “angry” or “scared,” activity in the amygdala, the brain's alarm center, dropped. Labeling switched on an area at the front of the brain that helps calm the alarm. You use this with clients. It works on your own worry too.",p:"When anxiety rises today, name it in one word: “worry,” “fear,” “tension.”",s:"Lieberman et al., Psychol Sci, 2007"},
+ {t:"Head rush when you stand up",b:"When you stand up, about half a liter to a liter of blood shifts down toward your legs and belly. Your blood pressure dips for a moment until pressure sensors in your neck and chest signal the heart and vessels to correct it. That brief lightheadedness is called initial orthostatic hypotension, and it's common in healthy people of every age, especially when you're dehydrated or stand up fast.",p:"Stand up from a chair slowly once today and feel your body adjust on its own.",s:"Kim & Farrell, Am Fam Physician, 2022; Wieling et al., Clin Sci, 2007"},
+ {t:"Horses, not zebras",b:"Medical students learn a saying commonly credited to Dr. Theodore Woodward from the late 1940s: “When you hear hoofbeats, think of horses, not zebras.” It means the common explanation is almost always the right one. Health anxiety flips this and jumps to the rarest possible cause. Doctors are trained to think in likelihoods. You can borrow that habit.",p:"For one sensation today, list the three most common causes before your mind goes to a rare one.",s:"Attributed to Theodore Woodward, University of Maryland; Quote Investigator"},
+ {t:"Your kidneys clean all day",b:"Your kidneys filter around 150 to 180 liters of fluid from your blood every day and return about 99% of it to your body. They keep your salt, water and acid levels in balance without you ever thinking about it. The body has so much reserve here that people who donate a kidney go on to live full lives with one.",p:"Drink a glass of water and picture your kidneys sorting and recycling, quietly, all day.",s:"OpenStax Anatomy & Physiology, kidney physiology; National Kidney Foundation"},
+ {t:"Connection protects your health",b:"A 2010 analysis of 148 studies and over 300,000 people found that those with stronger social relationships had a 50% higher chance of survival over the study periods. That's an effect on par with well-known health habits. Time with family, friends and the boys isn't a break from looking after your health. It is looking after your health.",p:"Reach out to one person today, just to connect.",s:"Holt-Lunstad et al., PLoS Med, 2010"},
+ {t:"Your lungs sweep themselves",b:"The airways are lined with tiny hairs called cilia that beat around 10 to 20 times a second. They move a thin layer of mucus up and out of your lungs, carrying dust and germs with it, at several millimeters a minute. This runs nonstop, even while you sleep. An occasional throat clear or cough is part of the cleaning, not a sign of damage.",p:"Take three slow, full breaths and remember your lungs are cleaning themselves.",s:"Guyton & Hall, Textbook of Medical Physiology (mucociliary clearance)"},
+ {t:"Trying hard to sleep backfires",b:"Sleep researcher Colin Espie describes how sleep is automatic, and how attention and effort get in its way. The harder you try to sleep, and the more you watch for it, the more alert your brain stays. Cognitive behavioral therapy for insomnia, which works on this, is the recommended first treatment for chronic insomnia. Sleep comes when you stop chasing it.",p:"Tonight, don't try to sleep. Lie down and just rest, with permission to stay awake.",s:"Espie et al., Sleep Med Rev, 2006; American College of Physicians guideline, Ann Intern Med, 2016"},
+ {t:"Nerves grow back",b:"When a nerve in your arms or legs is injured, it can regrow. Nerve fibers grow back at roughly 1 millimeter a day, about an inch a month, guided by the old pathway. It's slow, steady work. Even nerves, which many people think of as fixed, have repair built in.",p:"Remember one time a numb or tingling spot faded on its own.",s:"StatPearls: Axonotmesis; peripheral nerve regeneration, standard neurology"},
+ {t:"Two hours a week outside",b:"A 2019 study of nearly 20,000 people in England found that those who spent at least 120 minutes a week in nature were more likely to report good health and wellbeing. It didn't matter whether that came in one long trip or several short ones. Swedes have a word for it, friluftsliv, open-air life. Winter is a good time to keep it going.",p:"Get 20 minutes outside today, even in the cold. Leave the phone in your pocket.",s:"White et al., Scientific Reports, 2019"},
+ {t:"You're half bacteria, and that's good",b:"A 2016 estimate from the Weizmann Institute found the average body holds about 38 trillion bacteria and about 30 trillion human cells. Most of those bacteria live in your gut. They help digest food, make some vitamins and train your immune system. You're not a lone body fighting the world. You're a whole working ecosystem.",p:"Eat one plant food today with your gut bacteria in mind.",s:"Sender, Fuchs & Milo, PLoS Biol, 2016"},
+ {t:"Talk to yourself like a client",b:"A 2014 series of studies by Ethan Kross found that using your own name or “you” in self-talk, instead of “I,” reduced distress and improved performance under stress, including before giving a speech. It also made people see stressful situations as a challenge rather than a threat. It gives you the distance you'd naturally have with a client.",p:"When worry hits, say it in the third person: “Jason, you've felt this before. You know what to do.”",s:"Kross et al., J Pers Soc Psychol, 2014"},
+ {t:"The eye's surface heals in days",b:"The outer layer of the cornea, the clear front of your eye, is one of the fastest-healing tissues in the body. Most small scratches heal within 24 to 72 hours as cells slide over to cover the gap and new ones grow in. Your eyes blink, tear and repair all day to protect themselves.",p:"Blink slowly ten times and appreciate how much work your eyes do without you.",s:"Wilson & Last, Am Fam Physician, 2004"},
+ {t:"The worry equation",b:"Paul Salkovskis describes health anxiety as an equation: how likely you think something is, times how awful it would be, divided by how well you think you'd cope and what help you'd have. Health anxiety inflates the top and shrinks the bottom. The work isn't only lowering the odds. It's also remembering how capable you are and how much support you have.",p:"For one worry today, write one line on how you'd cope and who you'd lean on.",s:"Salkovskis, Warwick & Deale, Brief Treat Crisis Interv, 2003"},
+ {t:"Your mouth heals faster than your skin",b:"Ever noticed a bitten cheek or a burned tongue heals in days? Research comparing wounds in the mouth and on the skin in mice found that mouth wounds closed faster with less inflammation. The lining of the mouth is built for constant wear and constant repair. It's one more place your body fixes itself quietly.",p:"Think of the last time you bit your cheek. You probably can't even remember when it healed.",s:"Szpaderska, Zuckerman & DiPietro, J Dent Res, 2003"},
+ {t:"Values over worry",b:"A Danish trial in 2016 tested group Acceptance and Commitment Therapy for 126 people with severe health anxiety. Compared with a waitlist, the ACT group improved a lot, with a large effect at the ten-month mark. ACT doesn't try to win the argument with worry. It builds the skill of moving toward what matters while worry comes along for the ride.",p:"Pick one thing you value today, like family, training or work, and do one small action for it, worry or not.",s:"Eilenberg et al., Psychol Med, 2016"},
+ {t:"Your blood sugar holds itself steady",b:"Whether you've just eaten or haven't eaten for hours, your body keeps blood sugar in a narrow range. Insulin brings it down after a meal, and glucagon raises it when you need fuel. Fasting levels in healthy adults sit under about 5.6 mmol/L. This balancing goes on all day and night. It's called homeostasis, and your body does it for almost everything.",p:"Before lunch, notice hunger as a signal from a well-run system, not a problem.",s:"StatPearls: Plasma Glucose; homeostasis, standard physiology"},
+ {t:"Beliefs about worry matter",b:"A 2013 study of 351 people found that health anxiety was linked to beliefs about worry itself: that worry is uncontrollable and dangerous, and that thoughts must be controlled. That held even after accounting for personality and how intensely people notice body sensations. Worry feels like it's running you, but it's a thought process you can step back from. Metacognitive therapy is built on this.",p:"When you catch yourself worrying, tell yourself: “I can let this thought go without solving it.”",s:"Bailey & Wells, J Cogn Psychother, 2013"},
+ {t:"Stomach rumbles are housekeeping",b:"Between meals, about every 90 minutes to two hours, your gut sends a wave of contractions through it called the migrating motor complex. It sweeps leftover food and bacteria along and helps keep the gut clean. It can be noisy, and it's a big part of why your stomach growls when it's empty. Rumbling is a gut doing its job.",p:"Next time your stomach growls, think: “Cleaning crew.”",s:"Migrating motor complex, gastrointestinal physiology (Colorado State University Pathophysiology)"},
+ {t:"Most headaches are the common kind",b:"In a Danish study of the general population, about 7 in 10 men and nearly 9 in 10 women had had a tension-type headache at some point in their lives. It's the most common headache there is, linked to stress, tension, poor sleep and skipped meals. Having headaches now and then is part of being human. As always, a new headache that's unusual, lasts or keeps getting worse is a reason to see a doctor.",p:"If a headache shows up, try water, food, a break and some shoulder rolls before your mind starts guessing.",s:"Rasmussen et al., J Clin Epidemiol, 1991"},
+ {t:"Your heart adapts to training",b:"Your heart is a muscle, and it adapts to how you use it. A 2018 review of 191 studies found regular endurance training lowered resting heart rate by a few beats a minute. A stronger heart can move the same blood with fewer beats. Every walk adds to that, quietly making your heart more efficient.",p:"Start your walk today and say: “I'm training my heart, too.”",s:"Reimers, Knapp & Reimers, J Clin Med, 2018"}
+];
 /* NEXT_MONTH_SETS_GO_HERE */
+/* Second read each day: same day index as BODY_SETS */
+const BODY2_SETS={};
+BODY2_SETS["2026-12"]=[
+ {t:"Floaters are almost universal",b:"Those little specks, threads or cobwebs that drift across your vision are called floaters. They're tiny clumps in the clear gel that fills your eye, and that gel slowly shrinks and clumps with age. Most people have them, and they're easiest to see against a bright sky or a white screen. Eye doctors say the time to call is a sudden shower of new floaters, flashes of light, or a shadow like a curtain across your vision.",p:"If you spot a floater today, follow it once with your eyes, then look away and let it drift.",s:"American Academy of Ophthalmology, Floaters and Flashes"},
+ {t:"Pins and needles are pressure, not damage",b:"When your foot or hand “falls asleep,” it's usually because you've put pressure on a nerve for a while, like sitting cross-legged or sleeping on your arm. The nerve's signals get scrambled for a bit, which you feel as tingling or numbness. Once you move and the pressure is gone, it fades within minutes. It's one of the most common sensations a body makes.",p:"If a limb tingles today, shake it out and notice how fast the feeling returns.",s:"National Institute of Neurological Disorders and Stroke, Paresthesia"},
+ {t:"A pounding heart in the gym is the goal",b:"The CDC estimates your maximum heart rate as about 220 minus your age, so around 180 for a 40-year-old. Vigorous exercise is defined as working at about 77 to 93% of that, which can mean 140 to 165 beats a minute. A heart racing during a hard set or an uphill walk isn't a warning sign. It's the heart doing exactly what training asks of it.",p:"During today's walk, notice your heart speed up and tell yourself: “That's the training working.”",s:"Centers for Disease Control and Prevention, Target Heart Rate and Estimated Maximum Heart Rate"},
+ {t:"You sigh about 12 times an hour",b:"A 2016 study in Nature found that people sigh about 12 times an hour without noticing. Each sigh is a double breath that pops open tiny air sacs in the lungs that slowly collapse during normal breathing. A small group of brain cells runs this automatically. So when you catch yourself sighing or feel the urge for a deep breath, that's normal maintenance, not shortness of breath.",p:"Next time you sigh, notice it and think: “Lungs resetting.”",s:"Li et al., Nature, 2016"},
+ {t:"The cyclic sigh calms you fast",b:"A 2023 Stanford study had 111 people do five minutes of a breathing exercise or mindfulness every day for a month. The best was cyclic sighing: two inhales through the nose, the second one topping off the lungs, then a long, slow exhale through the mouth. It improved mood more than mindfulness meditation and slowed people's breathing at rest. It takes about a minute to feel a difference.",p:"Do five cyclic sighs right now: in, a short top-up in, then a long slow breath out.",s:"Balban et al., Cell Reports Medicine, 2023"},
+ {t:"Two million new red blood cells a second",b:"Your bone marrow makes roughly 2 million new red blood cells every second. Each one lives about four months, travels around your body tens of thousands of times, and is then recycled by the spleen and liver, with its iron reused. You are being refilled with fresh blood all day long, without lifting a finger.",p:"Picture your bone marrow working while you read this. Then get on with your day.",s:"Standard hematology; Guyton & Hall, Textbook of Medical Physiology"},
+ {t:"You shed tens of thousands of skin cells a minute",b:"According to the American Academy of Dermatology, you shed about 30,000 to 40,000 skin cells every minute. New cells form at the bottom layer of your skin and work their way up, and the old ones flake off. Dry patches, flaking and small bumps are often just this turnover happening. Your outer skin is replaced about every month.",p:"Put on lotion today and think of it as helping a system that already renews itself.",s:"American Academy of Dermatology"},
+ {t:"Placebos work even when you know",b:"In a 2010 Harvard study, 80 people with irritable bowel syndrome were told plainly they were getting sugar pills with no medicine in them. After three weeks, 59% of the open-placebo group reported adequate relief, compared with 35% of a group that got nothing. Expectation and the body's own calming systems are powerful. The same mind that can make symptoms worse can help make them better.",p:"Before something you do for your health today, like a walk or a meal, tell yourself: “This is helping.”",s:"Kaptchuk et al., PLoS ONE, 2010"},
+ {t:"Most chest pain comes from the chest wall",b:"A Swiss study of chest pain in family doctors' offices found that roughly half of cases came from the chest wall: muscles, ribs and cartilage. About 1 in 6 were heart-related. Chest wall pain is often sharp, changes with movement or pressing, and shows up after training or poor posture. As always, new chest pain with shortness of breath, sweating or spreading pain is a reason to get checked right away.",p:"After a pressing day, notice how tight your chest muscles are, and stretch your pecs in a doorway for 30 seconds.",s:"Verdon et al., Swiss Med Wkly, 2008"},
+ {t:"Gratitude changes how your body feels",b:"In a 2003 study, people who wrote down five things they were grateful for each week for 10 weeks felt better about their lives than people who wrote about hassles. They also reported fewer physical symptoms and exercised about an hour and a half more per week. Gratitude doesn't erase worry, but it shifts where your attention goes.",p:"Tonight, write down three things you're grateful for. One can be about your body.",s:"Emmons & McCullough, J Pers Soc Psychol, 2003"},
+ {t:"Writing it out helps your health",b:"In the 1980s, James Pennebaker had students write about their deepest thoughts and feelings for 15 minutes a day, four days in a row. In the months after, they visited the campus health center less than students who wrote about everyday topics. Getting a worry out of your head and onto paper helps your brain file it away instead of replaying it.",p:"Write for 10 minutes about whatever worry is loudest today, then close the notebook.",s:"Pennebaker & Beall, J Abnorm Psychol, 1986"},
+ {t:"Anxiety is a wave",b:"When you stay with a feared sensation instead of escaping or checking, anxiety rises, peaks and comes back down on its own, usually within minutes. Exposure therapy is built on this. Each time you ride the wave without reacting, your brain learns the sensation is safe, and it gets easier to sit through the next one. The peak always feels like it will last forever. It never does.",p:"When anxiety rises today, set a timer for five minutes and just watch it, without doing anything to fix it.",s:"Abramowitz, Deacon & Whiteside, Exposure Therapy for Anxiety, 2019"},
+ {t:"Why mornings feel more anxious",b:"Right after you wake up, your body releases a burst of cortisol, the main stress hormone. Levels rise by roughly half over the first 30 to 45 minutes. It's called the cortisol awakening response, and it helps get you up and moving. It also means mornings can feel edgier for no reason at all. That jittery first hour is hormones, not a sign.",p:"Tomorrow morning, if you wake up on edge, tell yourself: “That's the cortisol wave. It'll settle.”",s:"Fries, Dettenborn & Kirschbaum, Int J Psychophysiol, 2009"},
+ {t:"Call it energy, not anxiety",b:"In a 2010 Harvard study, students about to take a math test were told that feeling nervous and keyed up can actually help performance. They scored higher than students who weren't told this, and the effect held on the real GRE. Same racing heart, different label, better result. Your body's arousal is fuel. How you read it decides what it does.",p:"Before something stressful today, say: “My body is getting ready to perform.”",s:"Jamieson et al., J Exp Soc Psychol, 2010"},
+ {t:"One bad night gets made up",b:"Sleep is controlled by a pressure system that builds the longer you're awake. After a bad night, that pressure is higher the next night, and your brain responds by spending more time in deep, slow-wave sleep. You don't need to make up every lost hour. Your body automatically makes the next night deeper and more efficient.",p:"If you slept badly, skip the extra coffee and the worry. Tonight's sleep will be deeper.",s:"Borbély, Hum Neurobiol, 1982 (two-process model of sleep regulation)"},
+ {t:"One workout lowers your blood pressure",b:"After a single session of exercise, blood pressure drops below its starting level and can stay lower for up to about 22 hours. It's called post-exercise hypotension, and it happens with both walking and lifting. Train regularly and you string these drops together. Every session is a small daily dose of protection for your heart and vessels.",p:"After today's workout, notice the calm that follows. Part of it is your vessels relaxing.",s:"Pescatello et al., Med Sci Sports Exerc, 2004 (ACSM Position Stand)"},
+ {t:"Your heart's daily work",b:"Your heart beats around 100,000 times a day and pumps roughly 7,500 liters of blood, about 2,000 gallons. It does this every day of your life, adjusting every second to what you're doing, from sleep to heavy lifting. Most of those beats you never notice. The few you do notice aren't a sign of trouble. They're a tiny sample of a very reliable system.",p:"Put a hand on your chest for 30 seconds and thank it for the work, then let it go.",s:"American Heart Association; Cleveland Clinic, Heart"},
+ {t:"Muscle memory is real",b:"A 2010 study in mice found that when muscles grow, they add extra nuclei to their cells, which help build and maintain muscle. When training stopped and the muscles shrank, those extra nuclei stayed. That's likely why it's faster to regain muscle than to build it the first time. Missed weeks don't erase your progress.",p:"If you miss a session, don't spiral. Your muscles remember.",s:"Bruusgaard et al., PNAS, 2010"},
+ {t:"Early strength gains come from the brain",b:"In the first few weeks of lifting, you get stronger much faster than your muscles actually grow. A classic 1979 study showed early gains come mostly from your nervous system: it learns to recruit more muscle fibers and coordinate them better. Muscle growth takes over later. Your brain and body are constantly learning and adapting together.",p:"When a lift feels smoother than last week, give credit to your nervous system.",s:"Moritani & deVries, Am J Phys Med, 1979"},
+ {t:"Muscle repair runs for a day or two",b:"After a hard lifting session, your muscles build new protein faster than normal. A 1995 study found muscle protein building was more than double the usual rate 24 hours after training and came back toward normal by about 36 hours. That's your body's repair window, and it's why spacing sessions out works. Soreness during this window means building, not breaking.",p:"Eat a protein-rich meal after today's training to feed the repair work.",s:"MacDougall et al., Can J Appl Physiol, 1995"},
+ {t:"Lifting lowers anxiety",b:"A 2017 review pooled 16 randomized trials with 922 people. Resistance training reduced anxiety symptoms compared with not training, in both healthy people and people with physical or mental health conditions. You don't need marathons to calm your nervous system. The four lifting days you already do count.",p:"After your next session, notice how your mind feels compared to before you started.",s:"Gordon et al., Sports Med, 2017"},
+ {t:"London cabbies grew their brains",b:"In a 2000 study, London taxi drivers, who memorize thousands of streets, had a larger back part of the hippocampus, the brain's navigation and memory center, than people who didn't drive taxis. The longer they'd driven, the bigger it was. Your brain changes with what you repeat. Practicing calm with your body sensations reshapes your brain too.",p:"Pick one calming habit and repeat it three times today. You're training your brain.",s:"Maguire et al., PNAS, 2000"},
+ {t:"Self-compassion works",b:"Kristin Neff and Christopher Germer tested an eight-week Mindful Self-Compassion program in a 2013 trial. People who took it became more self-compassionate and more mindful, and had lower anxiety, depression and stress than a waitlist group. Being harsh with yourself about worry adds a second layer of suffering. Treating yourself the way you'd treat a client takes it away.",p:"When worry hits, put a hand on your chest and say: “This is hard right now, and that's okay.”",s:"Neff & Germer, J Clin Psychol, 2013"},
+ {t:"Your brain fills in the blind spot",b:"Every eye has a blind spot where the optic nerve leaves the back of the eye. There are no light-sensing cells there, so there's a real hole in what each eye sees. You never notice it, because your brain fills in the gap with its best guess. Your brain is always predicting and filling in, and that applies to body sensations too.",p:"Remember today that what you see and feel is partly your brain's guess, and guesses can be wrong.",s:"Standard visual neuroscience (optic disc blind spot)"},
+ {t:"A lump in your throat is common",b:"The feeling of a lump or tightness in the throat, without anything actually there, is called globus. Studies suggest up to about 45% of people feel it at some point, often during stress. It usually gets better when you eat or drink, and it comes and goes. It's one of the most common ways stress shows up in the body.",p:"If your throat feels tight today, take a sip of water and a slow breath, then carry on.",s:"Lee & Kim, J Neurogastroenterol Motil, 2012"},
+ {t:"Overbreathing makes you tingle",b:"When you're anxious, you can breathe faster or deeper than your body needs without noticing. That blows off too much carbon dioxide, which can cause tingling in the fingers and lips, lightheadedness, chest tightness and feeling unreal. These sensations are uncomfortable but harmless, and they settle as your breathing slows. They're a sign of breathing, not of illness.",p:"If you feel tingly or lightheaded with worry, breathe in for 4 and out for 6 and watch it fade.",s:"Hyperventilation and respiratory alkalosis, standard physiology"},
+ {t:"Fitness is one of the strongest health signs",b:"A 2018 Cleveland Clinic study followed over 122,000 people who did treadmill tests. The fitter people were, the lower their risk of dying during follow-up, with no upper limit to the benefit. Being unfit carried as much risk as smoking or diabetes. Every walk and every lifting session is building one of the best predictors of a long life.",p:"Next time you finish a workout, remind yourself: “I'm building my best health number.”",s:"Mandsager et al., JAMA Netw Open, 2018"},
+ {t:"Most worries never happen",b:"In a 2020 Penn State study, people with generalized anxiety wrote down their worries for 10 days, then checked over the next month which ones came true. About 91% didn't come true. For the few that did, the outcome was often better than expected. Your worry is a poor predictor, and you can test it.",p:"Write down one health worry today. Check back in a month to see if it happened.",s:"LaFreniere & Newman, Behav Ther, 2020"},
+ {t:"Your stress mindset matters",b:"In a 2013 study, employees at a large bank watched short videos showing that stress can help performance, growth and health. Compared with a group shown videos about how stress hurts, they reported fewer health symptoms and better work performance afterward. How you think about stress changes how your body responds to it.",p:"Tell yourself today: “This stress is my body getting ready to handle something.”",s:"Crum, Salovey & Achor, J Pers Soc Psychol, 2013"},
+ {t:"Muscles grow at any age",b:"In a 1990 study, frail nursing home residents aged 86 to 96 did eight weeks of heavy leg training. On average their strength went up 174%, and some stopped needing their canes. Muscle responds to training at every age. The body you train now will keep answering for decades.",p:"On your next set, think: “I'm building strength I'll use for the rest of my life.”",s:"Fiatarone et al., JAMA, 1990"},
+ {t:"Active people catch fewer colds",b:"A 2011 study followed about 1,000 adults through the winter and fall cold seasons. People who did aerobic exercise five or more days a week had 43% fewer days with upper respiratory infections like colds than those who exercised one day a week or less. Your walks before lifting do more than burn calories. They help your immune system.",p:"Take your walk today knowing it's also an immune boost for winter.",s:"Nieman et al., Br J Sports Med, 2011"}
+];
+
+/* Quiz questions: [question, correct answer, wrong, wrong]. Same order as the reads. */
+const QUIZ1={};
+QUIZ1["2026-12"]=[
+ ["In a soundproof room, about how many adults with normal hearing heard ringing or buzzing?","About 94%","About 10%","About 40%"],
+ ["What happened to people without health anxiety who did health safety behaviors for a week?","Their health anxiety went up","Their health anxiety went down","Nothing changed"],
+ ["About what share of people get hypnic jerks as they fall asleep?","Up to about 70%","Under 5%","About 20%"],
+ ["What happened when people tried not to think of a white bear?","The thought kept coming back, even more later","The thought disappeared","They forgot what a bear was"],
+ ["What did the doctor who cracked one hand's knuckles for 50 years find?","Neither hand had arthritis","Only the cracked hand had arthritis","Both hands had arthritis"],
+ ["What is interoceptive exposure?","Bringing on body sensations on purpose until they feel safe","Avoiding all body sensations","Checking your pulse often"],
+ ["In the Lancet study, around how many daily steps did the benefit level off for adults under 60?","8,000 to 10,000","2,000 to 3,000","20,000 or more"],
+ ["In the Oxford MBCT trial, what happened to health anxiety at one year?","It stayed lower than with usual care","It came back fully","It got worse"],
+ ["What happened to the hippocampus of older adults who walked for a year?","It grew about 2%","It shrank about 5%","It didn't change"],
+ ["How did exercise compare with therapy or medication for anxiety in the 2023 review?","Comparable or slightly bigger effects","Much weaker effects","No effect at all"],
+ ["Was regular caffeine linked to more extra heartbeats in the 2016 study?","No","Yes, a lot more","Only with tea"],
+ ["What happened in the brain when people named their feeling in one word?","The amygdala's alarm activity dropped","The amygdala got more active","Nothing changed"],
+ ["Why can you feel lightheaded when you stand up fast?","Blood briefly shifts down to the legs until pressure sensors correct it","Your heart briefly stops","Your brain runs out of oxygen"],
+ ["“When you hear hoofbeats, think of…”","Horses, not zebras","Zebras, not horses","Unicorns"],
+ ["About how much fluid do your kidneys filter each day?","150 to 180 liters","About 2 liters","About 10 liters"],
+ ["In the 2010 analysis, how much higher was survival for people with strong social ties?","About 50% higher","About 5% higher","No difference"],
+ ["What do the cilia in your airways do?","Sweep mucus, dust and germs up and out","Make oxygen","Block your breathing"],
+ ["What happens when you try hard to fall asleep?","Your brain stays more alert","You fall asleep faster","Nothing changes"],
+ ["About how fast do injured nerves in the arms and legs regrow?","About 1 mm a day","About 1 cm a day","They never regrow"],
+ ["How much time in nature per week was linked to better health and wellbeing?","At least 120 minutes","At least 10 hours","5 minutes"],
+ ["About how many bacteria live in and on the average body?","About 38 trillion","About 38 million","About 38 thousand"],
+ ["What did talking to yourself by name or as “you” do?","Reduced distress and helped performance","Made people more anxious","Had no effect"],
+ ["How fast do most small scratches on the cornea heal?","Within 24 to 72 hours","In about a month","They never heal"],
+ ["In the worry equation, what does health anxiety shrink?","Your sense of coping and support","How likely things seem","How awful things seem"],
+ ["How did mouth wounds compare to skin wounds?","Mouth wounds healed faster","Skin wounds healed faster","They healed at the same speed"],
+ ["What does ACT build instead of arguing with worry?","Moving toward what matters while worry comes along","Proving the worry wrong","Avoiding all worries"],
+ ["Which hormone raises blood sugar when you need fuel?","Glucagon","Insulin","Melatonin"],
+ ["Health anxiety was linked to which belief?","That worry is uncontrollable and dangerous","That worry is fun","That worry is rare"],
+ ["About how often does the migrating motor complex sweep your gut between meals?","Every 90 minutes to two hours","Once a week","Every 5 minutes"],
+ ["How common are tension-type headaches over a lifetime?","Most people get them","About 1 in 100 people","Only athletes"],
+ ["What did endurance training do to resting heart rate?","Lowered it by a few beats a minute","Raised it a lot","Stopped it varying"]
+];
+const QUIZ2={};
+QUIZ2["2026-12"]=[
+ ["What are floaters?","Tiny clumps in the gel inside your eye","Damage to your retina","Dust on your eyelashes"],
+ ["What usually causes pins and needles?","Pressure on a nerve for a while","Nerve damage","Low oxygen in the blood"],
+ ["According to the CDC, about what is your estimated max heart rate?","220 minus your age","150 for everyone","100 plus your age"],
+ ["About how often do people sigh without noticing?","About 12 times an hour","Once a day","Every few seconds"],
+ ["What is a cyclic sigh?","Two inhales through the nose, then a long slow exhale","Holding your breath for a minute","Fast, shallow breathing"],
+ ["About how many red blood cells does your bone marrow make per second?","About 2 million","About 200","About 2 billion"],
+ ["About how many skin cells do you shed per minute?","30,000 to 40,000","About 10","About 10 million"],
+ ["In the open-label placebo study, what share reported adequate relief from known sugar pills?","59%","5%","100%"],
+ ["In the Swiss primary care study, about how much chest pain came from the chest wall?","About half","About 1 in 100","None"],
+ ["What did weekly gratitude writing do in the 2003 study?","Fewer physical symptoms and more exercise","More headaches","Nothing"],
+ ["What happened after students wrote about their feelings for four days?","Fewer health center visits","More health center visits","No change"],
+ ["What happens to anxiety if you stay with a sensation without escaping?","It rises, peaks and comes down on its own","It keeps rising forever","It turns into panic every time"],
+ ["Why can mornings feel more anxious?","A natural cortisol surge after waking","Your heart is weaker in the morning","Breakfast causes anxiety"],
+ ["What happened when students were told nervousness can help performance?","They scored higher","They scored lower","They got more anxious and quit"],
+ ["After a bad night, what does your brain do the next night?","Spends more time in deep sleep","Sleeps lighter","Nothing different"],
+ ["How long can blood pressure stay lower after one workout?","Up to about 22 hours","About 5 minutes","It goes up instead"],
+ ["About how many times does your heart beat a day?","About 100,000","About 10,000","About 1 million"],
+ ["What stayed in muscle cells after training stopped and the muscle shrank?","The extra nuclei","Nothing","The extra fat"],
+ ["Where do most early strength gains come from?","The nervous system","Muscle growth","Bone growth"],
+ ["How long did muscle protein building stay elevated after training?","About a day to a day and a half","About an hour","About two weeks"],
+ ["What did resistance training do to anxiety symptoms in the 2017 review?","Reduced them","Raised them","Had no effect"],
+ ["What was larger in experienced London taxi drivers?","The back part of the hippocampus","Their heart","Their eyes"],
+ ["What did the Mindful Self-Compassion program reduce?","Anxiety, depression and stress","Sleep","Strength"],
+ ["Why don't you notice your eye's blind spot?","Your brain fills in the gap","You have no blind spot","Your eyes move too fast"],
+ ["What is globus?","A feeling of a lump in the throat with nothing there","A throat infection","A type of headache"],
+ ["What does overbreathing often cause?","Tingling fingers and lips and lightheadedness","A heart attack","Fainting every time"],
+ ["In the 2018 treadmill study, was there an upper limit to the benefit of fitness?","No","Yes, it stopped at average fitness","Fitness had no benefit"],
+ ["About what share of worries did NOT come true in the Penn State study?","About 91%","About 10%","About 50%"],
+ ["What did the stress-is-helpful videos lead to?","Fewer health symptoms and better work performance","More health symptoms","Nothing"],
+ ["How much did strength increase in residents aged 86 to 96 after eight weeks of training?","174% on average","5% on average","It didn't change"],
+ ["How many fewer sick days with colds did people who exercised 5+ days a week have?","43% fewer","No difference","More sick days"]
+];
+
 const bMonth=now.getFullYear()+"-"+String(now.getMonth()+1).padStart(2,"0");
-const BODY=BODY_SETS[bMonth]||BODY_SETS[Object.keys(BODY_SETS).filter(k=>k<=bMonth).sort().pop()||Object.keys(BODY_SETS).sort()[0]];
+const mk=BODY_SETS[bMonth]?bMonth:(Object.keys(BODY_SETS).filter(k=>k<=bMonth).sort().pop()||Object.keys(BODY_SETS).sort()[0]);
+const BODY=BODY_SETS[mk],BODY2=BODY2_SETS[mk]||null,Q1=QUIZ1[mk]||null,Q2=QUIZ2[mk]||null;
 const bToday=(now.getDate()-1)%BODY.length;
 let bView=bToday;
 let bDays=store.get("dq_body_days",[]);
+let quizAns=store.get("dq_quiz",{});
 function bStreak(){
   const set=new Set(bDays);let n=0;const d=new Date(dayKey+"T00:00:00Z");
   if(!set.has(dayKey))d.setUTCDate(d.getUTCDate()-1);
   while(set.has(d.toISOString().slice(0,10))){n++;d.setUTCDate(d.getUTCDate()-1)}
   return n;
 }
+function shuffled(arr,seed){
+  const a=arr.slice();let x=seed*9301+49297;
+  for(let i=a.length-1;i>0;i--){x=(x*9301+49297)%233280;const j=Math.floor(x/233280*(i+1));[a[i],a[j]]=[a[j],a[i]]}
+  return a;
+}
+function quizFor(d){
+  const qs=[];
+  if(Q1&&Q1[d])qs.push({q:Q1[d],tag:"Read 1"});
+  if(Q2&&Q2[d])qs.push({q:Q2[d],tag:"Read 2"});
+  if(d>0){
+    const r=(d*7+3)%d,set=(d%2&&Q2)?Q2:Q1;
+    if(set&&set[r])qs.push({q:set[r],tag:`Review · day ${r+1}`});
+  }
+  return qs;
+}
+function renderQuiz(){
+  const qs=quizFor(bView),box=$("quiz");
+  if(!qs.length){box.hidden=true;return}
+  box.hidden=false;
+  const key=mk+"#"+bView,ans=quizAns[key]||{};
+  let right=0,answered=0;
+  box.innerHTML=`<div class="label">Quick recall</div>`+qs.map((o,i)=>{
+    const [q,correct,...wrong]=o.q,pick=ans[i];
+    if(pick!=null){answered++;if(pick===correct)right++}
+    const opts=shuffled([correct,...wrong],bView*10+i+1);
+    return `<div class="qq"><span class="rv">${esc(o.tag)}</span><p>${esc(q)}</p><div class="qopts">${opts.map(c=>{
+      const cls=pick==null?"":c===correct?" right":c===pick?" wrong":"";
+      return `<button class="qopt${cls}" data-i="${i}" data-c="${esc(c)}" ${pick!=null?"disabled":""}>${esc(c)}</button>`}).join("")}</div></div>`;
+  }).join("")+(answered===qs.length?`<div class="row"><span class="qscore">${right}/${qs.length}${right===qs.length?" · locked in":" · the green ones are the answers"}</span><button class="btn ghost" id="qRetry">Try again</button></div>`:"");
+  box.querySelectorAll(".qopt").forEach(b=>b.onclick=()=>{
+    const a=quizAns[key]||{};a[b.dataset.i]=b.dataset.c;quizAns[key]=a;
+    const keys=Object.keys(quizAns);if(keys.length>90)delete quizAns[keys[0]];
+    store.set("dq_quiz",quizAns);renderQuiz();
+  });
+  const rt=$("qRetry");if(rt)rt.onclick=()=>{delete quizAns[key];store.set("dq_quiz",quizAns);renderQuiz()};
+}
 function renderBody(){
-  const r=BODY[bView];
-  $("bLabel").textContent=bView===bToday?"Today's read":"Read "+(bView+1)+" of "+BODY.length;
+  const r=BODY[bView],r2=BODY2&&BODY2[bView];
+  const lab=bView===bToday?"Today":"Day "+(bView+1)+" of "+BODY.length;
+  $("bLabel").textContent=r2?lab+" · Read 1":lab+"'s read";
   $("bTitle").textContent=r.t;$("bText").textContent=r.b;$("bPrac").textContent=r.p;$("bSrc").textContent="Source: "+r.s;
+  $("read2").hidden=!r2;
+  if(r2){$("b2Label").textContent=lab+" · Read 2";$("b2Title").textContent=r2.t;$("b2Text").textContent=r2.b;$("b2Prac").textContent=r2.p;$("b2Src").textContent="Source: "+r2.s}
+  renderQuiz();
   $("bBack").hidden=bView===bToday;
   const done=bDays.includes(dayKey);
   $("bDone").textContent=done?"Read today ✓":"I read it today";$("bDone").disabled=done;
   const s=bStreak();$("bStreak").textContent=s?`${s}-day streak`:"";
-  $("bTeaser").textContent=BODY[bToday].t;
+  $("bTeaser").textContent=BODY[bToday].t+(BODY2&&BODY2[bToday]?" · "+BODY2[bToday].t:"");
 }
-$("bPrev").onclick=()=>{bView=(bView-1+BODY.length)%BODY.length;renderBody()};
-$("bNext").onclick=()=>{bView=(bView+1)%BODY.length;renderBody()};
-$("bBack").onclick=()=>{bView=bToday;renderBody()};
+$("bPrev").onclick=()=>{bView=(bView-1+BODY.length)%BODY.length;renderBody();window.scrollTo({top:0})};
+$("bNext").onclick=()=>{bView=(bView+1)%BODY.length;renderBody();window.scrollTo({top:0})};
+$("bBack").onclick=()=>{bView=bToday;renderBody();window.scrollTo({top:0})};
 $("bDone").onclick=()=>{if(!bDays.includes(dayKey)){bDays.push(dayKey);bDays=bDays.slice(-120);store.set("dq_body_days",bDays)}renderBody()};
 renderBody();
 
